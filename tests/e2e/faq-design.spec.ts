@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("FAQ preserves the Craft layout and keyboard interaction at all widths", async ({ page }) => {
+test("FAQ preserves typography and keyboard interaction at all widths", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [320, 375, 767, 768, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
@@ -9,7 +9,7 @@ test("FAQ preserves the Craft layout and keyboard interaction at all widths", as
     await section.scrollIntoViewIfNeeded();
     await expect(section.getByRole("heading", { level: 2 })).toHaveCSS("font-size", width <= 767 ? "35px" : "37.5px");
     await expect(section.getByRole("heading", { level: 2 })).toHaveCSS("font-weight", "400");
-    await expect(section.locator("details")).toHaveCount(14);
+    await expect(section.locator("details")).toHaveCount(7);
     await expect(section.locator('.faq-graphic[aria-hidden="true"]')).toBeVisible();
     const list = await section.locator(".faq-list").boundingBox();
     expect(list!.width).toBeLessThanOrEqual(1120);
@@ -20,10 +20,10 @@ test("FAQ preserves the Craft layout and keyboard interaction at all widths", as
     await expect(first).toHaveCSS("outline-style", "solid");
     await page.keyboard.press("Enter");
     await expect(section.locator("details").first()).toHaveAttribute("open", "");
-    await expect(section.locator(".faq-answer").first()).toContainText("Singaporean university students who meet their institution's internship requirements");
+    await expect(section.locator(".faq-answer").first()).toContainText("Start with the requirements in the listing.");
     await page.keyboard.press("Space");
     await expect(section.locator("details[open]")).toHaveCount(0);
-    await expect(section.getByRole("link", { name: "Contact us" })).toHaveAttribute("href", "#contact");
+    await expect(section.getByRole("link", { name: "contact us" })).toHaveAttribute("href", "#contact");
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   }
 });

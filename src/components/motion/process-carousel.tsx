@@ -10,10 +10,10 @@ import { ProcessGraphic } from "./process-graphic";
 gsap.registerPlugin(useGSAP);
 
 const steps = [
-  ["Discover", "Explore roles by country, destination, and professional interest."],
-  ["Consider", "Understand dates, responsibilities, and the experience before you apply."],
-  ["Apply", "Tell us about your goals. Save your progress and return when you're ready."],
-  ["Move forward", "Our team reviews your application and prepares a quotation by email."],
+  ["Browse roles", "Search by role or location, or filter by country and category."],
+  ["Check the listing", "Check the dates against your term schedule and read what the role requires."],
+  ["Apply", "Sign in, add your CV and send your application. You can save a draft and finish it later."],
+  ["Read your quote", "If your application moves forward, we’ll email you the price in SGD, the terms and how to reply."],
 ] as const;
 
 export function ProcessCarousel() {
@@ -58,7 +58,7 @@ export function ProcessCarousel() {
             <li key={title} className="learn-process-step" data-active={active === index}>
               <span className="learn-process-number tnum" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               <div>
-                <h3><button type="button" disabled={!enhanced} aria-pressed={enhanced ? active === index : undefined} aria-controls={enhanced ? "process-description" : undefined} onClick={() => setActive(index)}>{title}</button></h3>
+                <h3><button type="button" disabled={!enhanced} tabIndex={enhanced && Math.abs(active - index) > 1 ? -1 : undefined} aria-pressed={enhanced ? active === index : undefined} aria-controls={enhanced ? "process-description" : undefined} onClick={() => setActive(index)}>{title}</button></h3>
                 <p className="process-static-description">{body}</p>
                 {!enhanced && <ProcessGraphic step={index} />}
               </div>
@@ -76,7 +76,7 @@ export function ProcessCarousel() {
         </div>
       </div>}
       <div className="learn-process-footer">
-        <Link href="/opportunities" className="learn-process-action">Find your opportunity <ArrowRight size={17} aria-hidden="true" /></Link>
+        <Link href="/opportunities" className="learn-process-action">Browse internships <ArrowRight size={17} aria-hidden="true" /></Link>
       </div>
     </div>
   );

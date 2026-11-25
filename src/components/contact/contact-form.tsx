@@ -45,7 +45,7 @@ export function ContactForm() {
     return (
       <div role="status" className="alert alert-success !p-6">
         <p className="font-semibold">Message received.</p>
-        <p className="mt-1 text-sm">Thank you — our team will get back to you by email.</p>
+        <p className="mt-1 text-sm">We’ll reply to the email address you provided.</p>
       </div>
     );
   }
@@ -55,7 +55,7 @@ export function ContactForm() {
       <div className="grid gap-4 md:grid-cols-2">
         <label className="field-label">
           <span>Name *</span>
-          <input name="name" required maxLength={120} className="field" autoComplete="name" placeholder="Your name" />
+          <input name="name" required maxLength={120} className="field" autoComplete="name" />
         </label>
         <label className="field-label">
           <span>Email *</span>
@@ -64,11 +64,11 @@ export function ContactForm() {
       </div>
       <label className="field-label">
         <span>Subject <span className="font-normal text-muted-foreground">(optional)</span></span>
-        <input name="subject" maxLength={200} className="field" placeholder="What is this about?" />
+        <input name="subject" maxLength={200} className="field" />
       </label>
       <label className="field-label">
         <span>Message *</span>
-        <textarea name="message" required maxLength={5000} rows={5} className="field" placeholder="How can we help?" />
+        <textarea name="message" required maxLength={5000} rows={5} className="field" placeholder="Include the listing link if you have it." />
       </label>
       {siteKey ? (
         <div

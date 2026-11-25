@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion } from "./tokens";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -12,37 +11,34 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
  * Motion is progressive enhancement: HTML is visible before hydration,
  * animations are scoped, and GSAP contexts clean up on unmount.
  */
-export function PublicMotion({ children }: { children: React.ReactNode }) {
+export function PublicMotion({ children, className }: { children: React.ReactNode; className?: string }) {
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
     if (!root.current) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const heroCopy = gsap.utils.toArray<HTMLElement>("[data-hero-copy]");
-    const illustration = root.current.querySelector<HTMLElement>("[data-hero-visual]");
-    const items = gsap.utils.toArray<HTMLElement>("[data-scroll-reveal]");
+    const media = gsap.matchMedia(root.current);
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const heroCopy = gsap.utils.toArray<HTMLElement>("[data-hero-copy]");
+      const photo = root.current?.querySelector<HTMLElement>("[data-hero-visual]");
+      const headings = gsap.utils.toArray<HTMLElement>("[data-scroll-reveal]");
 
-    items.forEach(node => node.classList.add("public-revealed"));
-    if (reduced) return;
-
-    if (heroCopy.length) {
-      gsap.fromTo(heroCopy, { opacity: 0, y: 22 },
-        { opacity: 1, y: 0, stagger: 0.085, duration: 0.78, ease: "power3.out", clearProps: "all" });
-    }
-    if (illustration) {
-      gsap.fromTo(illustration, { opacity: 0, x: 28 },
-        { opacity: 1, x: 0, duration: 1.1, delay: .13, ease: "power3.out", clearProps: "all" });
-      gsap.fromTo("[data-path-node]", { scale: .65, transformOrigin: "center" }, { scale: 1, duration: motion.duration.story, stagger: .15, ease: motion.ease });
-      gsap.to(illustration, { y: -22, ease: "none", scrollTrigger: { trigger: illustration, start: "top top", end: "bottom top", scrub: 1 } });
-    }
-    items.forEach(node => {
-      gsap.fromTo(node, { opacity: 0, y: 22 }, {
-        opacity: 1, y: 0, duration: .7, ease: "power3.out",
-        clearProps: "all",
-        scrollTrigger: { trigger: node, start: "top 92%", once: true },
+      gsap.from(heroCopy, { y: 14, stagger: .07, duration: .7, ease: "power3.out", clearProps: "transform" });
+      if (photo) {
+        gsap.to(photo, {
+          y: 24, ease: "none",
+          scrollTrigger: { trigger: photo.parentElement, start: "top top", end: "bottom top", scrub: 1 },
+        });
+      }
+      headings.forEach(node => {
+        gsap.from(node, {
+          y: 12, duration: .55, ease: "power3.out", clearProps: "transform",
+          scrollTrigger: { trigger: node, start: "top 92%", once: true },
+        });
       });
     });
+
+    return () => media.revert();
   }, { scope: root });
 
-  return <div ref={root}>{children}</div>;
+  return <div ref={root} className={className}>{children}</div>;
 }

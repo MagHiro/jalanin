@@ -9,22 +9,14 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-// Verbatim copy from https://internship.jalanin.com/faq.
-export const faqItems = [
-  ["1. Who is eligible to apply?", "Singaporean university students who meet their institution's internship requirements and demonstrate strong interest in Southeast Asian business and culture."],
-  ["2. What types of companies will I be placed in?", "Leading corporations and dynamic startup companies across various industries in Indonesia."],
-  ["3. How are placements decided?", "Placements are aligned with students' field of study and career interests through a comprehensive matching process."],
-  ["4. Is this internship paid?", "Compensation varies by company, but all placements provide valuable professional experience."],
-  ["5. What support will Jalanin provide during the internship?", "Jalanin provides comprehensive support including cultural orientation, mentorship, and ongoing assistance throughout the program."],
-  ["6. Will accommodation be provided?", "Accommodation arrangements are provided to ensure a smooth transition for international students."],
-  ["7. Do I need to speak Bahasa Indonesia?", "Basic Bahasa Indonesia is helpful but not required. English is widely used in business settings."],
-  ["8. What are the working hours and environment like?", "Standard business hours with a collaborative and inclusive work environment."],
-  ["9. How will my performance be evaluated?", "Through pre-, mid-, and post-program assessments, company feedback, and Jalanin evaluations."],
-  ["10. Will this internship count toward my university’s academic requirements?", "Yes, the program is structured to fulfill academic internship requirements."],
-  ["11. What kind of visa will I need?", "Student visa or appropriate work visa as required by Indonesian immigration."],
-  ["12. What safety measures are in place?", "Comprehensive safety protocols, emergency support, and regular check-ins ensure student wellbeing."],
-  ["13. Are there networking or cultural activities?", "Yes, including networking events, hackathons, and cultural immersion programs."],
-  ["14. What happens after the program ends?", "Alumni network access, career support, and opportunities for continued engagement with Indonesia."],
+const faqItems = [
+  ["How do I know if I can apply for a role?", "Start with the requirements in the listing. If you’re doing the internship for course credit, check the dates and responsibilities with your university before applying."],
+  ["What should I have ready before I apply?", "Have your CV, course and university details, expected graduation year, and preferred internship dates to hand."],
+  ["Can I finish my application later?", "Yes. Save a draft and sign back in to pick up where you left off. A draft isn’t sent to Jalanin until you submit it."],
+  ["Can I change an application after submitting it?", "You can edit it in your dashboard while it’s New or In Review. The team reviews your changes before sending a quote. Once a quote is sent, the application is locked."],
+  ["Where can I check my application status?", "Sign in and open your application in the dashboard. You’ll see its current status there. If we send you a quote, the price and terms will be in the email."],
+  ["How much does a placement cost?", "There’s no fixed price in the listings. If your application moves forward, we’ll email you a quote in Singapore dollars with the terms and instructions for replying."],
+  ["What about visas or accommodation?", "If either affects your plans, send us the listing and your question before you commit to a placement."],
 ] as const;
 
 function FaqItem({ question, answer }: { question: string; answer: string }) {
@@ -67,7 +59,7 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
   );
 }
 
-export function FaqSection() {
+export function FaqSection({ label }: { label?: React.ReactNode }) {
   return (
     <section id="faq" aria-labelledby="faq-heading" className="learn-section jalanin-faq scroll-mt-28">
       <header data-scroll-reveal className="faq-heading">
@@ -78,13 +70,14 @@ export function FaqSection() {
           <path d="M34 29h29M34 39h19" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
           <path d="M95 14v8m-4-4h8M10 72v6m-3-3h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity=".4" />
         </svg>
+        {label}
         <h2 id="faq-heading">Frequently asked questions</h2>
-        <p>Everything you need to know about the internship program</p>
+        <p className="faq-intro">What to prepare, where to track your application, and what’s in a quote.</p>
+        <p className="faq-contact">For questions about a specific role, <Link href="#contact">contact us</Link>.</p>
       </header>
       <div className="faq-list">
         {faqItems.map(([question, answer]) => <FaqItem key={question} question={question} answer={answer} />)}
       </div>
-      <p className="faq-contact">Have other questions?<br /><Link href="#contact">Contact us</Link></p>
     </section>
   );
 }

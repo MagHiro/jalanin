@@ -1,8 +1,22 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+
+function mainSiteUrl(value: string | undefined) {
+  const candidate = value?.trim();
+  if (!candidate || !/^https?:\/\//i.test(candidate)) return null;
+
+  try {
+    const url = new URL(candidate);
+    return url.username || url.password ? null : url.href;
+  } catch {
+    return null;
+  }
+}
 
 export function SiteFooter() {
+  const homeUrl = mainSiteUrl(process.env.NEXT_PUBLIC_JALANIN_HOME_URL);
+
   return (
     <footer className="learn-footer refined-footer">
       <div className="learn-footer-heading">
@@ -53,7 +67,19 @@ export function SiteFooter() {
       </div>
       <div className="learn-footer-bottom">
         <span>© {new Date().getFullYear()} Jalanin</span>
-        <span>Your next chapter starts here.</span>
+        {homeUrl ? (
+          <a className="learn-footer-home" href={homeUrl}>
+            <span>
+              <span className="learn-footer-home-kicker">Main website</span>
+              Back to Jalanin
+            </span>
+            <span className="learn-footer-home-arrow" aria-hidden="true">
+              <ArrowUpRight size={18} />
+            </span>
+          </a>
+        ) : (
+          <span>Your next chapter starts here.</span>
+        )}
       </div>
     </footer>
   );

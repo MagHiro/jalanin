@@ -1,0 +1,354 @@
+/* The field guide is scoped to the homepage. Shared navigation and footer stay unchanged. */
+.public-site:has(> .public-main-home) {
+  container-type: inline-size;
+}
+
+.landing-guide {
+  display: flow-root;
+  --guide-navy: #102568;
+  --guide-rule: var(--border-strong);
+  --guide-gutter: clamp(20px, 5vw, 80px);
+}
+
+html .landing-guide .learn-hero.origin-hero {
+  /* The site width excludes the classic scrollbar gutter; viewport units don't. */
+  width: 100cqi;
+  margin-inline-start: calc(50% - 50cqi);
+  /* Let the photo show behind the curved edge without shifting the hero copy. */
+  margin-top: calc(-1 * var(--hero-nav-radius));
+  min-height: calc(max(680px, 100svh - 56px) - var(--public-nav-height) + var(--hero-nav-radius));
+  padding-top: calc(160px - var(--public-nav-height) + var(--hero-nav-radius));
+  background: var(--jalanin-900);
+}
+
+.landing-guide .origin-hero-shade {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgb(9 22 49 / .55), transparent 78%),
+    linear-gradient(180deg, rgb(9 22 49 / .26), rgb(9 22 49 / .39) 46%, rgb(9 22 49 / .88));
+}
+
+.landing-guide .origin-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.landing-guide .origin-kicker svg {
+  flex: none;
+}
+
+.landing-hero-route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: rgb(219 228 245 / .5);
+  pointer-events: none;
+}
+
+.landing-hero-rail {
+  position: absolute;
+  z-index: 1;
+  inset-inline: max(var(--guide-gutter), calc((100% - var(--public-max-width)) / 2 + var(--guide-gutter)));
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid rgb(219 228 245 / .42);
+  color: #dbe4f5;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: start;
+}
+
+.landing-hero-rail a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  color: white;
+}
+
+.landing-hero-rail a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.landing-hero-rail a:focus-visible,
+.landing-guide .origin-hero-action:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 5px;
+}
+
+.landing-index {
+  scroll-margin-top: 20px;
+}
+
+.landing-index ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  border-inline-start: 1px solid var(--border);
+}
+
+.landing-index li {
+  min-width: 0;
+  border-inline-end: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.landing-index a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(10px, 1.4vw, 20px);
+  height: 100%;
+  min-height: 76px;
+  padding: 12px clamp(12px, 1.8vw, 24px);
+  background: var(--surface);
+  color: var(--guide-navy);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+  transition: background-color .18s;
+}
+
+.landing-index a:hover {
+  background: var(--secondary);
+}
+
+.landing-index a:focus-visible {
+  position: relative;
+  outline: 2px solid var(--guide-navy);
+  outline-offset: -4px;
+}
+
+.landing-index-number,
+.landing-chapter-label span {
+  font-variant-numeric: tabular-nums;
+}
+
+.landing-index-number {
+  color: #656565;
+}
+
+.landing-guide :is(.featured-internships-heading, .learn-process-heading, .faq-heading, .personal-contact-heading) > .landing-chapter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  color: var(--guide-navy);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.landing-chapter-label span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--guide-rule);
+  border-radius: 50%;
+}
+
+.landing-guide .featured-internships {
+  scroll-margin-top: 20px;
+  padding-block: clamp(64px, 8vw, 112px);
+}
+
+.landing-guide .featured-role-row {
+  border-inline-start: 2px solid transparent;
+  transition: border-color .18s;
+}
+
+.landing-guide .featured-role-row:is(:hover, :focus-within) {
+  border-inline-start-color: var(--guide-navy);
+}
+
+.landing-guide .featured-role-action {
+  gap: 8px;
+}
+
+.landing-guide .learn-section.learn-process {
+  background: var(--secondary);
+  box-shadow: 0 0 0 100vmax var(--secondary);
+  clip-path: inset(0 -100vmax);
+}
+
+.landing-guide .learn-process-heading,
+.landing-guide .personal-contact-heading {
+  max-width: none;
+  margin-inline: 0;
+  text-align: start;
+}
+
+.landing-guide .learn-process-intro {
+  max-width: 480px;
+  margin-inline: 0;
+  text-wrap: pretty;
+}
+
+.landing-guide .learn-process-panel {
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.landing-guide .jalanin-faq {
+  display: grid;
+  gap: 36px;
+  padding-block: clamp(56px, 8vw, 112px);
+}
+
+.landing-guide .jalanin-faq .faq-heading {
+  max-width: 420px;
+  margin: 0;
+  text-align: start;
+}
+
+.landing-guide .jalanin-faq .faq-graphic {
+  margin: 24px 0 0;
+  order: 1;
+}
+
+.landing-guide .faq-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.landing-guide .jalanin-faq .faq-intro {
+  text-wrap: pretty;
+}
+
+.landing-guide .jalanin-faq .faq-contact {
+  margin: 20px 0 0;
+  font-size: 15px;
+  color: #656565;
+  text-wrap: pretty;
+}
+
+.landing-guide .faq-answer p {
+  max-width: 66ch;
+}
+
+.landing-guide .personal-contact {
+  border-top: 1px solid var(--guide-rule);
+  padding-inline: 0;
+}
+
+.landing-guide .personal-contact-heading h2 {
+  max-width: 22ch;
+  text-wrap: pretty;
+}
+
+.landing-guide .personal-contact-heading > .landing-about-intro {
+  max-width: 56ch;
+  margin: 16px 0 0;
+  color: #222;
+  font-size: 17.5px;
+  line-height: 1.6;
+}
+
+.landing-guide .personal-contact-photo img {
+  object-position: 38% 48%;
+}
+
+@media (min-width: 1000px) {
+  .landing-guide .jalanin-faq {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+    column-gap: clamp(40px, 5vw, 72px);
+    align-items: start;
+  }
+
+  .landing-guide .jalanin-faq .faq-heading {
+    position: sticky;
+    top: 32px;
+  }
+
+  .landing-guide .personal-contact {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto 64px auto;
+  }
+
+  .landing-guide .personal-contact-heading {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .landing-guide .personal-contact-photo {
+    grid-column: 1 / 10;
+    grid-row: 2 / 4;
+    height: clamp(460px, 49vw, 680px);
+  }
+
+  .landing-guide .personal-contact-panel {
+    grid-column: 7 / -1;
+    grid-row: 3;
+    align-self: start;
+    width: 100%;
+    margin: 0;
+  }
+
+  .landing-guide .personal-contact-intro,
+  .landing-guide .personal-contact-privacy {
+    text-align: start;
+  }
+
+  .landing-guide .personal-contact-intro h3 {
+    text-wrap: pretty;
+  }
+
+  .landing-guide .personal-contact-explore {
+    margin-inline-start: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  html .landing-guide .learn-hero.origin-hero {
+    min-height: calc(max(590px, 100svh - 42px) - var(--public-nav-height) + var(--hero-nav-radius));
+    padding-top: calc(132px - var(--public-nav-height) + var(--hero-nav-radius));
+  }
+
+  .landing-hero-rail {
+    bottom: 10px;
+    justify-content: center;
+  }
+
+  .landing-hero-rail > span,
+  .landing-hero-route {
+    display: none;
+  }
+
+  .landing-index ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .landing-index a {
+    grid-template-columns: auto minmax(0, 1fr);
+    min-height: 64px;
+  }
+
+  .landing-index a svg {
+    display: none;
+  }
+
+  .landing-guide .learn-process-panel[data-carousel="true"] .learn-process-step {
+    flex-basis: 40%;
+    padding-inline: 6px;
+  }
+
+  .landing-guide .jalanin-faq .faq-graphic {
+    margin-top: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-index a,
+  .landing-guide .featured-role-row {
+    transition: none;
+  }
+}

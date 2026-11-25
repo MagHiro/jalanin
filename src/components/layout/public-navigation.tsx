@@ -3,14 +3,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { ArrowRight, BriefcaseBusiness, Info, ListOrdered, Mail, Menu, X } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import "./public-navigation.css";
 
 const links = [
-  { href: "/opportunities", label: "Internships", description: "Find your next opportunity", icon: BriefcaseBusiness },
-  { href: "/#how-it-works", label: "How it works", description: "From application to placement", icon: ListOrdered },
-  { href: "/#about", label: "About", description: "Get to know Jalanin", icon: Info },
-  { href: "/#contact", label: "Contact", description: "Start a conversation", icon: Mail },
+  { href: "/opportunities", label: "Internships" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#about", label: "About" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function PublicNavigation({ signedIn }: { signedIn: boolean; admin: boolean }) {
@@ -20,6 +20,10 @@ export function PublicNavigation({ signedIn }: { signedIn: boolean; admin: boole
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
   const closeMenus = () => setOpen(false);
+  // A closing panel can still be painted during its CSS transition, but must not accept focus.
+  const setPanel = useCallback((node: HTMLDivElement | null) => {
+    if (node) node.inert = !open;
+  }, [open]);
 
   useEffect(() => {
     const update = () => setHash(window.location.hash);
@@ -39,7 +43,7 @@ export function PublicNavigation({ signedIn }: { signedIn: boolean; admin: boole
     const outside = (event: PointerEvent) => {
       if (!header.current?.contains(event.target as Node)) setOpen(false);
     };
-    const desktop = window.matchMedia("(min-width: 1024px)");
+    const desktop = window.matchMedia("(min-width: 900px)");
     const resize = () => setOpen(false);
     document.addEventListener("keydown", dismiss);
     document.addEventListener("pointerdown", outside);
@@ -49,60 +53,59 @@ export function PublicNavigation({ signedIn }: { signedIn: boolean; admin: boole
       document.removeEventListener("pointerdown", outside);
       desktop.removeEventListener("change", resize);
     };
-  }, [open ]);
+  }, [open]);
 
-  const active = (href: string) => href.includes("#")
-    ? pathname === "/" && hash === href.slice(1)
-    : pathname === href || pathname.startsWith(`${href}/`);
+  const current = (href: string) => {
+    if (href.includes("#")) return pathname === "/" && hash === href.slice(1) ? "location" : undefined;
+    return pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined;
+  };
+
+  const selectLink = (href: string) => {
+    closeMenus();
+    setHash(href.includes("#") ? href.slice(1) : "");
+  };
 
   const accountActions = (
     <>
-      {signedIn ? (
-        <>
-          <Link href="/dashboard" className="btn btn-primary public-header-cta" onClick={closeMenus}>Dashboard <ArrowRight size={20} strokeWidth={1.7} aria-hidden="true" /></Link>
-        </>
-      ) : (
-        <>
-          <Link href="/auth/login" className="public-account-link" onClick={closeMenus}>Log in</Link>
-          <Link href="/auth/sign-up" className="btn btn-primary public-header-cta" onClick={closeMenus}>Get started <ArrowRight size={20} strokeWidth={1.7} aria-hidden="true" /></Link>
-        </>
-      )}
+      {!signedIn && <Link href="/auth/login" className="public-account-link" onClick={closeMenus}>Log in</Link>}
+      <Link href={signedIn ? "/dashboard" : "/auth/sign-up"} className="btn btn-primary public-header-cta" onClick={closeMenus}>
+        {signedIn ? "Dashboard" : "Sign up"}
+      </Link>
     </>
   );
 
   return (
     <header ref={header} className={`public-header origin-nav sticky z-40${pathname === "/" ? " origin-nav-home" : ""}`} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) closeMenus(); }}>
-      <div className="public-header-inner mx-auto px-5 md:px-10">
+      <div className="public-header-inner">
         <Link href="/" aria-label="Jalanin Internships — home" className="public-brand" onClick={closeMenus}>
-          <Image src="/logo.png" alt="Jalanin Internship Program" width={2996} height={688} priority sizes="(max-width: 767px) 160px, 200px" className="public-nav-logo" />
+          <Image src="/logo.png" alt="Jalanin Internship Program" width={2996} height={688} priority sizes="(max-width: 520px) 148px, (max-width: 1739px) calc(136px + 2.3vw), 176px" className="public-nav-logo" />
         </Link>
-        <nav aria-label="Primary" className="hidden items-center gap-2 xl:gap-5 lg:flex">
+        <nav aria-label="Primary" className="public-nav-index">
           {links.map(({ href, label }) => (
-            <Link key={href} href={href} aria-current={active(href) ? (href.includes("#") ? "location" : "page") : undefined} className="public-nav-link" onClick={() => { closeMenus(); setHash(href.includes("#") ? href.slice(1) : ""); }}>
+            <Link key={href} href={href} aria-current={current(href)} className="public-nav-link" onClick={() => selectLink(href)}>
               {label}
             </Link>
           ))}
         </nav>
-        <div className="public-account hidden items-center gap-3 lg:flex">{accountActions}</div>
-        <button ref={toggle} type="button" className="public-menu-toggle lg:hidden" aria-expanded={open} aria-controls="public-mobile-navigation" onClick={() => setOpen(!open)}>
+        <div className="public-account">{accountActions}</div>
+        <button ref={toggle} type="button" className="public-menu-toggle" aria-expanded={open} aria-controls="public-mobile-navigation" onClick={() => setOpen((previous) => !previous)}>
           {open ? "Close" : "Menu"}
-          {open ? <X size={20} strokeWidth={1.6} aria-hidden="true" /> : <Menu size={20} strokeWidth={1.6} aria-hidden="true" />}
+          <span className="public-menu-icon" aria-hidden="true"><span /><span /></span>
         </button>
       </div>
-      <div id="public-mobile-navigation" hidden={!open} className="public-mobile-panel lg:hidden">
-        <div className="mx-auto max-w-[1280px] px-5 pb-6 pt-3 md:px-10">
-          <p className="mb-2 text-[15px] font-normal leading-[1.6] tracking-normal text-muted-foreground">Explore Jalanin</p>
-          <nav aria-label="Mobile">
-            {links.map(({ href, label, description, icon: Icon }) => (
-              <Link key={href} href={href} className="public-mobile-link" aria-current={active(href) ? (href.includes("#") ? "location" : "page") : undefined} onClick={() => { setOpen(false); setHash(href.includes("#") ? href.slice(1) : ""); }}>
-                <Icon size={21} strokeWidth={1.6} aria-hidden="true" />
-                <span className="flex-1"><span className="block text-[15px] font-normal leading-[1.6] tracking-normal">{label}</span><span className="block text-[15px] font-normal leading-[1.6] tracking-normal text-muted-foreground">{description}</span></span>
-                <ArrowRight size={18} strokeWidth={1.6} aria-hidden="true" />
-              </Link>
+      <div ref={setPanel} id="public-mobile-navigation" hidden={!open} className="public-mobile-panel">
+        <nav aria-label="Mobile">
+          <ul className="public-mobile-links">
+            {links.map(({ href, label }) => (
+              <li key={href}>
+                <Link href={href} className="public-mobile-link" aria-current={current(href)} onClick={() => selectLink(href)}>
+                  {label}
+                </Link>
+              </li>
             ))}
-          </nav>
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3">{accountActions}</div>
-        </div>
+          </ul>
+        </nav>
+        <div className="public-mobile-account">{accountActions}</div>
       </div>
     </header>
   );

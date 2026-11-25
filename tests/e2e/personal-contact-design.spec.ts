@@ -31,7 +31,7 @@ test("combined about and contact keeps responsive typography, anchors and an ove
     await expect(form.getByLabel("Subject", { exact: false })).not.toHaveAttribute("required", "");
     await expect(form.getByRole("button", { name: "Send message" })).toHaveCSS("font-size", "15px");
     await expect(section.getByRole("link", { name: "privacy policy" })).toHaveAttribute("href", "/privacy");
-    await expect(section.getByRole("link", { name: "Explore internships first" })).toHaveAttribute("href", "/opportunities");
+    await expect(section.getByRole("link", { name: "Browse internships" })).toHaveAttribute("href", "/opportunities");
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   }
 });
