@@ -95,7 +95,7 @@ export default async function LandingPage() {
         <ProcessCarousel />
       </section>
 
-      <FaqSection label={<ChapterLabel index={2} />} />
+      <FaqSection label={<ChapterLabel index={2} />} replyDays={process.env.CONTACT_REPLY_WORKING_DAYS} />
 
       <section id="about" aria-labelledby="about-heading" className="personal-contact scroll-mt-28">
         <header data-scroll-reveal className="personal-contact-heading">

@@ -47,7 +47,7 @@ test("editorial masthead aligns the brand left and navigation and account action
   expect(Math.abs(heading!.x + heading!.width / 2 - 960)).toBeLessThanOrEqual(1);
   await expect(page.locator("#hero-heading")).toHaveCSS("font-weight", "400");
   await expect(page.locator("#hero-heading em")).toHaveCSS("font-weight", "400");
-  await expect(page.locator(".origin-hero-description")).toHaveText("Compare roles and dates before you apply. If your application moves forward, we’ll email you a quote.");
+  await expect(page.locator(".origin-hero-description")).toHaveText("Compare roles and dates before you apply. If your application moves forward, we’ll email you a quote covering your placement, visa, accommodation and on-the-ground support.");
   await expect(page.locator(".origin-hero-proof")).toHaveCount(0);
   await page.goto("/missing-public-page");
   await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();

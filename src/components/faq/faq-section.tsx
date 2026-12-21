@@ -19,25 +19,24 @@ const faqItems = [
   ["How much does a placement cost?", "The fee depends on the length of your placement and the programme you’re joining. If your application moves forward, we’ll email you a quote in Singapore dollars with the terms and how to reply."],
   ["What’s included in a quote?", <ul key="items" className="list-disc space-y-1 pb-6 pl-5 text-muted-foreground">
     <li>Placement: we vet host companies and arrange interviews until a Letter of Offer is signed.</li>
-    <li>Internship visa: we handle the paperwork and the Indonesian government fee.</li>
+    <li>Internship visa: we handle the paperwork and the Indonesian government fee at no extra charge.</li>
     <li>Accommodation: we source and confirm a room in a secured building. We recommend a private room.</li>
     <li>Airport pickup: we meet you when you arrive and take you to your accommodation.</li>
     <li>Online pre-departure briefing: we cover transport, payment apps and daily life.</li>
     <li>Check-ins: we check in during your first month, then monthly.</li>
     <li>Support: you have a Jakarta team on the ground and a Singapore contact for your family.</li>
   </ul>],
-  ["What isn’t included?", "Flights, personal living costs and a return airport transfer are separate. Travel insurance with medical cover is recommended, and you can ask us what applies to your placement."],
-  ["How do I pay?", "Your quote and Student Service Agreement explain the payment terms for your programme. Check those terms before accepting a placement."],
-  ["What if I need to withdraw?", <>The terms for your programme are set out in the Student Service Agreement. If your plans change, <Link href="#contact">contact the placement team</Link> to discuss what applies.</>],
+  ["What isn’t included?", "Flights, living costs and an optional return airport transfer are separate and paid directly by you. Travel insurance with medical cover is optional but recommended. You can use your own policy."],
+  ["How do I pay?", "There are two payments. The first is due when you sign your Letter of Offer. The second is due two weeks before your internship starts, once your visa, accommodation and airport pickup are arranged. Check your quote and Student Service Agreement for the terms that apply to your programme."],
+  ["What if I need to withdraw?", <>Payments are non-refundable once received. If a host company declines you, we keep matching you within the programme timeline. If you withdraw before signing a Letter of Offer, you pay nothing unless an interview was arranged and the company intended to make an offer. In that case, the fixed fee in your agreement applies. Once you sign the Letter of Offer, the first payment is due in full. See your Student Service Agreement for the full terms, or <Link href="#contact">contact the placement team</Link>.</>],
   ["Where are the internships?", "Jakarta and Bandung, Indonesia."],
-  ["How long are placements?", "Most are 3 to 6 months. Polytechnic placements follow your school’s internship period. Check each listing for the exact dates."],
+  ["How long are placements?", "Most are 3 to 6 months. Polytechnic placements follow your school’s internship period, for example 20 weeks. Check each listing for the exact dates."],
   ["Is the placement paid?", <>Some host companies pay a modest stipend and others pay none. <Link href="#contact">Ask us about a specific role</Link>.</>],
-  ["Where will I live?", "We source a room in a secured apartment or gated community. We recommend a private room. Rent is paid directly to the landlord, and a refundable deposit secures the room."],
-  ["Who looks after me while I’m there?", "You’ll have a named contact in Jakarta, and your family has a contact in Singapore. We check in during your first month, then monthly, and run catch-ups on networking and cultural immersion. A group chat keeps you, your family and our team in touch."],
+  ["Where will I live?", "We source a room in a secured apartment or gated community with 24/7 security, usually within about 30 minutes by car of your office. We recommend a private room. Rent is paid directly to the landlord, and a refundable deposit secures the room."],
+  ["Who looks after me while I’m there?", "You’ll have a named contact in Jakarta, and your family has a contact in Singapore. We check in during your first month, then monthly, and run monthly catch-ups on networking and cultural immersion. A group chat keeps you, your family and our team in touch. In an urgent case such as illness, your host-company supervisor stays with you first and our Jakarta team comes to you in person."],
   ["What happens after I accept a quote?", "We shortlist host companies and arrange interviews. Once you sign a Letter of Offer, we move on to your visa, accommodation, airport pickup and an online pre-departure briefing."],
-  ["Can I apply if I’m under 18?", <>Ask a parent or guardian to join you when you <Link href="#contact">contact the placement team</Link> about eligibility and the agreement for your programme.</>],
+  ["Can I apply if I’m under 18?", "Yes. A parent or guardian co-signs the agreement."],
   ["Do I need my school’s approval?", "If you’re applying for course credit, check with your school, polytechnic or university before you apply. We can provide company and role details for their review."],
-  ["How long until I hear back?", <>If you’re working to a school or application deadline, <Link href="#contact">tell the placement team</Link> when you need a reply.</>],
   ["What about visas or accommodation?", <>Both are included. We handle your visa application and all the paperwork, including the Indonesian government fee, and we source and confirm your accommodation before you fly. <Link href="#contact">Ask the placement team</Link> about your role.</>],
 ] as const;
 
@@ -81,7 +80,7 @@ function FaqItem({ question, answer }: { question: string; answer: React.ReactNo
   );
 }
 
-export function FaqSection({ label }: { label?: React.ReactNode }) {
+export function FaqSection({ label, replyDays }: { label?: React.ReactNode; replyDays?: string }) {
   return (
     <section id="faq" aria-labelledby="faq-heading" className="learn-section jalanin-faq scroll-mt-28">
       <header data-scroll-reveal className="faq-heading">
@@ -99,6 +98,10 @@ export function FaqSection({ label }: { label?: React.ReactNode }) {
       </header>
       <div className="faq-list">
         {faqItems.map(([question, answer]) => <FaqItem key={question} question={question} answer={answer} />)}
+        <FaqItem question="How long until I hear back?" answer={<>
+          {replyDays && <>We reply within {replyDays} working days. </>}
+          If you’re working to a school or application deadline, <Link href="#contact">tell the placement team</Link> when you need a reply.
+        </>} />
       </div>
     </section>
   );
