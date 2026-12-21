@@ -41,7 +41,6 @@ test("combined contact form retains sending, error and success feedback", async 
   await form.getByLabel("Name", { exact: false }).fill("Test Student");
   await form.getByLabel("Email", { exact: false }).fill("student@example.com");
   await form.getByLabel("Message", { exact: false }).fill("I would like to learn about internships.");
-  await form.getByRole("combobox", { name: "I am a *" }).selectOption("Student");
   await expect(form.getByRole("button", { name: "Send message" })).toBeDisabled();
   await form.getByRole("checkbox").check();
   await page.route("**/api/contact", (route) => route.fulfill({ status: 400, json: { error: "Please try again." } }));

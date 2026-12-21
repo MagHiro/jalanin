@@ -3,9 +3,8 @@
 import { useId, useState } from "react";
 import Script from "next/script";
 import Link from "next/link";
-import { contactAudiences } from "@/lib/validation/schemas";
 
-export function ContactForm({ replyDays }: { replyDays?: string }) {
+export function ContactForm() {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
   const [consent, setConsent] = useState(false);
@@ -29,8 +28,6 @@ export function ContactForm({ replyDays }: { replyDays?: string }) {
           name: form.get("name"),
           email: form.get("email"),
           subject: form.get("subject"),
-          audience: form.get("audience"),
-          internship: form.get("internship"),
           privacyConsent: form.get("privacyConsent") === "yes",
           message: form.get("message"),
           turnstileToken: token || "dev-bypass-missing-widget",
@@ -71,19 +68,6 @@ export function ContactForm({ replyDays }: { replyDays?: string }) {
         <span>Subject <span className="font-normal text-muted-foreground">(optional)</span></span>
         <input name="subject" maxLength={200} className="field" />
       </label>
-      <div className="grid gap-4 md:grid-cols-2">
-        <label className="field-label">
-          <span>I am a *</span>
-          <select name="audience" defaultValue="" required className="field">
-            <option value="" disabled>Select an option</option>
-            {contactAudiences.map((audience) => <option key={audience}>{audience}</option>)}
-          </select>
-        </label>
-        <label className="field-label">
-          <span>Internship you’re asking about <span className="font-normal text-muted-foreground">(optional)</span></span>
-          <input name="internship" maxLength={254} className="field" />
-        </label>
-      </div>
       <label className="field-label">
         <span>Message *</span>
         <textarea name="message" required maxLength={5000} rows={5} className="field" placeholder="Include the listing link if you have it." />
@@ -109,7 +93,6 @@ export function ContactForm({ replyDays }: { replyDays?: string }) {
       >
         {state === "sending" ? "Sending…" : "Send message"}
       </button>
-      <p className="text-sm text-muted-foreground">{replyDays && <>We aim to reply within {replyDays} working days. </>}You can also email <a className="underline" href="mailto:internships@jalanin.com">internships@jalanin.com</a>.</p>
       {siteKey ? (
         <Script
           src="https://challenges.cloudflare.com/turnstile/v0/api.js"

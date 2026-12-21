@@ -125,7 +125,7 @@ export const contactInputSchema = z.object({
   name: z.string().trim().min(1, "Name is required.").max(120),
   email: emailSchema,
   subject: z.string().trim().max(200).optional().default(""),
-  audience: z.enum(contactAudiences),
+  audience: z.enum(contactAudiences).optional(),
   internship: z.string().trim().max(254).optional(),
   privacyConsent: z.literal(true, { errorMap: () => ({ message: "Agree to the Privacy Policy before sending your enquiry." }) }),
   message: z.string().trim().min(1, "Message is required.").max(5000),

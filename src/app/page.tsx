@@ -26,7 +26,6 @@ function ChapterLabel({ index }: { index: 0 | 1 | 2 | 3 }) {
 
 export default async function LandingPage() {
   const featured = await listFeaturedInternships(6);
-  const replyDays = process.env.CONTACT_REPLY_WORKING_DAYS?.trim() || "3 to 5";
   return (
     <PublicMotion className="landing-guide">
       <section aria-labelledby="hero-heading" className="learn-hero origin-hero">
@@ -96,13 +95,13 @@ export default async function LandingPage() {
         <ProcessCarousel />
       </section>
 
-      <FaqSection label={<ChapterLabel index={2} />} replyDays={replyDays} />
+      <FaqSection label={<ChapterLabel index={2} />} />
 
       <section id="about" aria-labelledby="about-heading" className="personal-contact scroll-mt-28">
         <header data-scroll-reveal className="personal-contact-heading">
           <ChapterLabel index={3} />
           <h2 id="about-heading">About Jalanin</h2>
-          <p className="landing-about-intro">Jalanin is a Singapore company that helps students complete internships in Indonesia. We find and vet host companies in Jakarta and Bandung, arrange your visa and accommodation, and look after you on the ground, with a team in Singapore and Jakarta.</p>
+          <p className="landing-about-intro">We help students arrange internships across Southeast Asia. Our team reviews applications and prepares quotes for placements that can go ahead.</p>
           <p><a className="personal-contact-explore" href={mainSiteLink("/contact-us#contact")}>Schools and companies: partner with us <ArrowRight size={17} aria-hidden="true" /></a></p>
         </header>
         <figure className="personal-contact-photo">
@@ -114,7 +113,7 @@ export default async function LandingPage() {
             <h3 id="contact-heading">Ask the placement team</h3>
             <p>Not sure a role fits your course or dates? Tell us which internship you’re considering and what you need to check.</p>
           </div>
-          <ContactForm replyDays={replyDays} />
+          <ContactForm />
           <Link href="/opportunities" className="personal-contact-explore">Browse internships <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
       </section>

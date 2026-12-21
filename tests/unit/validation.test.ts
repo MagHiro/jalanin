@@ -87,8 +87,8 @@ describe("input validation (server source of truth)", () => {
     ).toBe(false);
   });
 
-  it("requires a message, a valid audience, a Turnstile token and explicit enquiry consent", () => {
-    const valid = { name: "Kim", email: "kim@example.com", message: "Hello", audience: "School", privacyConsent: true, turnstileToken: "tok" };
+  it("requires a message, a Turnstile token and explicit enquiry consent", () => {
+    const valid = { name: "Kim", email: "kim@example.com", message: "Hello", privacyConsent: true, turnstileToken: "tok" };
     expect(contactInputSchema.safeParse(valid).success).toBe(true);
     for (const invalid of [{ message: "" }, { audience: "Other" }, { turnstileToken: "" }, { privacyConsent: false }, { privacyConsent: undefined }, { privacyConsent: "true" }]) {
       expect(contactInputSchema.safeParse({ ...valid, ...invalid }).success).toBe(false);
