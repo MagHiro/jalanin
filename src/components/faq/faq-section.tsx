@@ -99,7 +99,7 @@ export function FaqSection({ label, replyDays }: { label?: React.ReactNode; repl
       <div className="faq-list">
         {faqItems.map(([question, answer]) => <FaqItem key={question} question={question} answer={answer} />)}
         <FaqItem question="How long until I hear back?" answer={<>
-          {replyDays && <>We reply within {replyDays} working days. </>}
+          {replyDays && <>We aim to reply within {replyDays} working days. </>}
           If you’re working to a school or application deadline, <Link href="#contact">tell the placement team</Link> when you need a reply.
         </>} />
       </div>

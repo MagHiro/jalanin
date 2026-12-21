@@ -104,7 +104,7 @@ export function PlacementForm({ initial }: { initial?: Initial }) {
               preselectedStudentLabel={initial?.studentLabel}
             />
           )}
-          <label className="field-label"><span>Organization *</span>
+          <label className="field-label"><span>Organisation *</span>
             <input name="organization" required defaultValue={v("organization")} className="field" placeholder="Marina Hotel" /></label>
           <label className="field-label"><span>Role *</span>
             <input name="role" required defaultValue={v("role")} className="field" placeholder="Front Office Intern" /></label>

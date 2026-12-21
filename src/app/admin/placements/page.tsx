@@ -37,7 +37,7 @@ export default async function AdminPlacementsPage({ searchParams }: {
     ]} />
     <section className="crm-records" aria-label="Placement records">
       <form method="get" aria-label="Filter placements" className="crm-toolbar">
-        <label className="crm-search"><Search size={17} aria-hidden="true" /><span className="sr-only">Search organization or role</span><input type="search" name="q" defaultValue={searchParams.q ?? ""} placeholder="Search organization or role" /></label>
+        <label className="crm-search"><Search size={17} aria-hidden="true" /><span className="sr-only">Search organisation or role</span><input type="search" name="q" defaultValue={searchParams.q ?? ""} placeholder="Search organisation or role" /></label>
         <label className="crm-toolbar-select"><span className="sr-only">Placement status</span><WorkspaceSelect name="status" ariaLabel="Filter by placement status" defaultValue={searchParams.status ?? ""} options={[{ value: "", label: "All statuses" }, ...STATUSES.map(value => ({ value, label: value }))]} /></label>
         <button type="submit" className="btn btn-primary crm-apply">Apply</button>
       </form>
@@ -45,7 +45,7 @@ export default async function AdminPlacementsPage({ searchParams }: {
       <CrmTableMeta total={total} page={page} pageSize={pageSize} noun="placements" note="Placement updates are visible to the linked student." />
       {rows.length ? <>
         <div className="crm-table-scroll hidden md:block"><table className="crm-table">
-          <thead><tr><th scope="col">Role / Organization</th><th scope="col">Country</th><th scope="col">Dates</th><th scope="col">Lifecycle stage</th><th scope="col" className="crm-col-action">Action</th></tr></thead>
+          <thead><tr><th scope="col">Role / Organisation</th><th scope="col">Country</th><th scope="col">Dates</th><th scope="col">Lifecycle stage</th><th scope="col" className="crm-col-action">Action</th></tr></thead>
           <tbody>{rows.map(p => <tr key={p.id}>
             <td><Link href={`/admin/placements/${p.id}/edit`} className="crm-record-name">{p.role}</Link><span className="crm-record-sub">{p.organization}</span></td>
             <td className="crm-record-secondary">{p.countryCode}</td>

@@ -26,6 +26,7 @@ function ChapterLabel({ index }: { index: 0 | 1 | 2 | 3 }) {
 
 export default async function LandingPage() {
   const featured = await listFeaturedInternships(6);
+  const replyDays = process.env.CONTACT_REPLY_WORKING_DAYS?.trim() || "3 to 5";
   return (
     <PublicMotion className="landing-guide">
       <section aria-labelledby="hero-heading" className="learn-hero origin-hero">
@@ -95,7 +96,7 @@ export default async function LandingPage() {
         <ProcessCarousel />
       </section>
 
-      <FaqSection label={<ChapterLabel index={2} />} replyDays={process.env.CONTACT_REPLY_WORKING_DAYS} />
+      <FaqSection label={<ChapterLabel index={2} />} replyDays={replyDays} />
 
       <section id="about" aria-labelledby="about-heading" className="personal-contact scroll-mt-28">
         <header data-scroll-reveal className="personal-contact-heading">
@@ -113,7 +114,7 @@ export default async function LandingPage() {
             <h3 id="contact-heading">Ask the placement team</h3>
             <p>Not sure a role fits your course or dates? Tell us which internship you’re considering and what you need to check.</p>
           </div>
-          <ContactForm replyDays={process.env.CONTACT_REPLY_WORKING_DAYS} />
+          <ContactForm replyDays={replyDays} />
           <Link href="/opportunities" className="personal-contact-explore">Browse internships <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
       </section>

@@ -109,7 +109,7 @@ export function ContactForm({ replyDays }: { replyDays?: string }) {
       >
         {state === "sending" ? "Sending…" : "Send message"}
       </button>
-      <p className="text-sm text-muted-foreground">{replyDays && <>We reply within {replyDays} working days. </>}You can also email <a className="underline" href="mailto:internships@jalanin.com">internships@jalanin.com</a>.</p>
+      <p className="text-sm text-muted-foreground">{replyDays && <>We aim to reply within {replyDays} working days. </>}You can also email <a className="underline" href="mailto:internships@jalanin.com">internships@jalanin.com</a>.</p>
       {siteKey ? (
         <Script
           src="https://challenges.cloudflare.com/turnstile/v0/api.js"

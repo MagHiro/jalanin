@@ -136,7 +136,7 @@ export const placementInputSchema = z
   .object({
     studentUserId: z.string().uuid(),
     applicationId: z.string().uuid().nullable().optional(),
-    organization: z.string().trim().min(1, "Organization is required.").max(200),
+    organization: z.string().trim().min(1, "Organisation is required.").max(200),
     role: z.string().trim().min(1, "Role is required.").max(200),
     countryCode: z.string().trim().length(2).toUpperCase(),
     startDate: z.string().trim().optional().nullable(),
