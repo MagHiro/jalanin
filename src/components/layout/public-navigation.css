@@ -184,7 +184,7 @@
   border-top: 1px solid var(--border);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1000px) {
   .public-site .origin-nav .public-header-inner {
     gap: clamp(20px, 2.6vw, 44px);
   }

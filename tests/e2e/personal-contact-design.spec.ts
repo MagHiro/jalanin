@@ -20,8 +20,7 @@ test("combined about and contact keeps responsive typography, anchors and an ove
     await expect(section.locator("#contact")).toHaveCSS("border-top-width", "0px");
     await expect(section.locator("#contact")).toHaveCSS("border-radius", "24px");
     await expect(section.locator("#contact")).not.toHaveCSS("box-shadow", "none");
-    for (const field of await form.locator("input, textarea").all()) {
-      if (await field.getAttribute("type") === "hidden") continue;
+    for (const field of await form.locator("input.field, textarea.field").all()) {
       await expect(field).toHaveCSS("border-top-width", "0px");
       await expect(field).toHaveCSS("border-radius", "12px");
     }
@@ -42,11 +41,13 @@ test("combined contact form retains sending, error and success feedback", async 
   await form.getByLabel("Name", { exact: false }).fill("Test Student");
   await form.getByLabel("Email", { exact: false }).fill("student@example.com");
   await form.getByLabel("Message", { exact: false }).fill("I would like to learn about internships.");
+  await form.getByRole("combobox", { name: "I am a *" }).selectOption("Student");
+  await expect(form.getByRole("button", { name: "Send message" })).toBeDisabled();
+  await form.getByRole("checkbox").check();
   await page.route("**/api/contact", (route) => route.fulfill({ status: 400, json: { error: "Please try again." } }));
   await form.getByRole("button", { name: "Send message" }).click();
   await expect(form.getByRole("alert")).toHaveText("Please try again.");
   await page.route("**/api/contact", (route) => route.fulfill({ json: { ok: true } }));
   await form.getByRole("button", { name: "Send message" }).click();
   await expect(page.locator("#contact").getByRole("status")).toContainText("Message received.");
-  await expect(page.locator("#contact").getByRole("link", { name: "privacy policy" })).toBeVisible();
 });

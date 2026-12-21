@@ -13,7 +13,7 @@ const links = [
   { href: "/#contact", label: "Contact" },
 ];
 
-export function PublicNavigation({ signedIn }: { signedIn: boolean; admin: boolean }) {
+export function PublicNavigation({ signedIn, mainSiteUrl }: { signedIn: boolean; admin: boolean; mainSiteUrl: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [hash, setHash] = useState("");
@@ -43,7 +43,7 @@ export function PublicNavigation({ signedIn }: { signedIn: boolean; admin: boole
     const outside = (event: PointerEvent) => {
       if (!header.current?.contains(event.target as Node)) setOpen(false);
     };
-    const desktop = window.matchMedia("(min-width: 900px)");
+    const desktop = window.matchMedia("(min-width: 1000px)");
     const resize = () => setOpen(false);
     document.addEventListener("keydown", dismiss);
     document.addEventListener("pointerdown", outside);
@@ -67,6 +67,7 @@ export function PublicNavigation({ signedIn }: { signedIn: boolean; admin: boole
 
   const accountActions = (
     <>
+      <a href={mainSiteUrl} className="public-account-link" onClick={closeMenus}>Main website <span aria-hidden="true">↗</span></a>
       {!signedIn && <Link href="/auth/login" className="public-account-link" onClick={closeMenus}>Log in</Link>}
       <Link href={signedIn ? "/dashboard" : "/auth/sign-up"} className="btn btn-primary public-header-cta" onClick={closeMenus}>
         {signedIn ? "Dashboard" : "Sign up"}
@@ -78,7 +79,7 @@ export function PublicNavigation({ signedIn }: { signedIn: boolean; admin: boole
     <header ref={header} className={`public-header origin-nav sticky z-40${pathname === "/" ? " origin-nav-home" : ""}`} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) closeMenus(); }}>
       <div className="public-header-inner">
         <Link href="/" aria-label="Jalanin Internships — home" className="public-brand" onClick={closeMenus}>
-          <Image src="/logo.png" alt="Jalanin Internship Program" width={2996} height={688} priority sizes="(max-width: 520px) 148px, (max-width: 1739px) calc(136px + 2.3vw), 176px" className="public-nav-logo" />
+          <Image src="/logo.png" alt="Jalanin Internship Programme" width={2996} height={688} priority sizes="(max-width: 520px) 148px, (max-width: 1739px) calc(136px + 2.3vw), 176px" className="public-nav-logo" />
         </Link>
         <nav aria-label="Primary" className="public-nav-index">
           {links.map(({ href, label }) => (

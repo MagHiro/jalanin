@@ -115,12 +115,10 @@ for (const role of ["admin", "student"] as const) {
       await dateDialog.getByRole("button", { name: "Today" }).click();
       await expect(page.locator('input[name="startDate"]')).toHaveValue(/\d{4}-\d{2}-\d{2}/);
       await page.getByRole("button", { name: "Choose application deadline" }).click();
-      const dateTimeDialog = page.getByRole("dialog", { name: "Choose application deadline" });
-      await expect(dateTimeDialog).toBeVisible();
-      await dateTimeDialog.getByRole("button", { name: "Today" }).click();
-      await dateTimeDialog.getByLabel("Time for application deadline").fill("10:30");
-      await dateTimeDialog.getByRole("button", { name: "Apply" }).click();
-      await expect(page.locator('input[name="applicationDeadline"]')).toHaveValue(/T10:30$/);
+      const deadlineDialog = page.getByRole("dialog", { name: "Choose application deadline" });
+      await expect(deadlineDialog).toBeVisible();
+      await deadlineDialog.getByRole("button", { name: "Today" }).click();
+      await expect(page.locator('input[name="applicationDeadline"]')).toHaveValue(/^\d{4}-\d{2}-\d{2}$/);
       await page.screenshot({ path: "/tmp/opencode/workspace-admin-form.png", fullPage: true });
       await page.setViewportSize({ width: 320, height: 960 });
       await page.goto("/admin/students");

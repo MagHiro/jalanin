@@ -12,6 +12,10 @@ export const metadata = { title: "Contact inbox", robots: "noindex" };
 export const dynamic = "force-dynamic";
 const path = "/admin/contacts";
 
+function EnquiryDetails({ audience, internship }: { audience: string | null; internship: string | null }) {
+  return <>{audience && <p className="crm-record-sub">Enquirer: {audience}</p>}{internship && <p className="crm-record-sub">Internship: {internship}</p>}</>;
+}
+
 export default async function AdminContactsPage({ searchParams }: { searchParams: Record<string, string | undefined> }) {
   await requireAdmin();
   const rawPage = Number(searchParams.page ?? 1);
@@ -52,7 +56,7 @@ export default async function AdminContactsPage({ searchParams }: { searchParams
             const isHandled = c.handlingStatus === "Handled";
             return <tr key={c.id}>
             <td><span className="crm-record-name">{c.name}</span><a href={`mailto:${c.email}`} className="crm-record-sub crm-email">{c.email}</a></td>
-            <td><details className="crm-inbox-details"><summary>{c.subject || "General enquiry"}<span className="crm-record-sub crm-inbox-excerpt">{c.message}</span></summary><p className="crm-inbox-message">{c.message}</p></details></td>
+            <td><details className="crm-inbox-details"><summary>{c.subject || "General enquiry"}<span className="crm-record-sub crm-inbox-excerpt">{c.message}</span></summary><EnquiryDetails audience={c.audience} internship={c.internship} /><p className="crm-inbox-message">{c.message}</p></details></td>
             <td className="crm-date"><time dateTime={new Date(c.createdAt).toISOString()}>{new Date(c.createdAt).toLocaleDateString("en-SG", { day: "2-digit", month: "short", year: "numeric" })}</time></td>
             <td><span className={isHandled ? "badge badge-handled" : "badge badge-open"}><span aria-hidden="true" className="badge-dot" />{isHandled ? "Handled" : "Open"}</span></td>
             <td className="crm-col-action"><span className="crm-action-stack"><a className="crm-row-link" href={`mailto:${c.email}?subject=${encodeURIComponent(`Re: ${c.subject || "Your enquiry"}`)}`}>Reply</a><ContactHandlingControl contactId={c.id} handled={isHandled} /></span></td>
@@ -60,7 +64,7 @@ export default async function AdminContactsPage({ searchParams }: { searchParams
         </table></div>
         <ul className="crm-mobile-records md:hidden">{rows.map(c => {
           const isHandled = c.handlingStatus === "Handled";
-          return <li key={c.id}><div className="crm-mobile-top"><span className="crm-record-name">{c.name}</span><span className={isHandled ? "badge badge-handled" : "badge badge-open"}><span aria-hidden="true" className="badge-dot" />{isHandled ? "Handled" : "Open"}</span></div><a href={`mailto:${c.email}`} className="crm-record-sub crm-email">{c.email}</a><details className="crm-inbox-details"><summary>{c.subject || "General enquiry"}</summary><p className="crm-inbox-message">{c.message}</p></details><div className="crm-mobile-bottom"><span className="crm-record-sub">{new Date(c.createdAt).toLocaleDateString("en-SG")}</span><span className="crm-action-stack"><a href={`mailto:${c.email}`} className="crm-row-link">Reply</a><ContactHandlingControl contactId={c.id} handled={isHandled} /></span></div></li>;})}</ul>
+          return <li key={c.id}><div className="crm-mobile-top"><span className="crm-record-name">{c.name}</span><span className={isHandled ? "badge badge-handled" : "badge badge-open"}><span aria-hidden="true" className="badge-dot" />{isHandled ? "Handled" : "Open"}</span></div><a href={`mailto:${c.email}`} className="crm-record-sub crm-email">{c.email}</a><details className="crm-inbox-details"><summary>{c.subject || "General enquiry"}</summary><EnquiryDetails audience={c.audience} internship={c.internship} /><p className="crm-inbox-message">{c.message}</p></details><div className="crm-mobile-bottom"><span className="crm-record-sub">{new Date(c.createdAt).toLocaleDateString("en-SG")}</span><span className="crm-action-stack"><a href={`mailto:${c.email}`} className="crm-row-link">Reply</a><ContactHandlingControl contactId={c.id} handled={isHandled} /></span></div></li>;})}</ul>
       </> : <div className="crm-empty"><EmptyState icon="✉" title="No enquiries in this view" body="New messages will appear here as they arrive through the contact form." actionHref="/#contact" actionLabel="View contact section" /></div>}
       <Pagination page={page} totalPages={Math.max(1,Math.ceil(total/pageSize))} pathname={path} searchParams={searchParams} total={total} pageSize={pageSize} />
     </section>

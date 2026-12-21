@@ -140,7 +140,7 @@ export async function saveInternship(
     publicationStatus: values.publicationStatus,
     featured: values.featured,
     applicationDeadline: values.applicationDeadline
-      ? new Date(values.applicationDeadline)
+      ? new Date(`${values.applicationDeadline}T00:00:00Z`)
       : null,
     updatedAt: now,
   };

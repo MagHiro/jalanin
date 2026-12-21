@@ -54,7 +54,7 @@ export default async function EditInternshipPage({
           publicationStatus: row.publicationStatus,
           featured: row.featured,
           applicationDeadline: row.applicationDeadline
-            ? new Date(row.applicationDeadline).toISOString().slice(0, 16)
+            ? new Date(row.applicationDeadline).toISOString().slice(0, 10)
             : null,
         }}
         categories={categories}

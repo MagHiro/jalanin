@@ -209,7 +209,7 @@ export function ApplicationForm({ internshipId, existing, existingCv = null }: P
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             <label className="field-label"><span>University *</span>
               <input name="university" required defaultValue={get("university")} className="field" placeholder="Universitas Indonesia" /></label>
-            <label className="field-label"><span>Course / program *</span>
+            <label className="field-label"><span>Course / programme *</span>
               <input name="course" required defaultValue={get("course")} className="field" placeholder="Hospitality Management" /></label>
             <label className="field-label"><span>Graduation year *</span>
               <input name="graduationYear" type="number" required min={1950} max={2100} defaultValue={get("graduationYear")} className="field" placeholder="2026" /></label>
@@ -251,7 +251,7 @@ export function ApplicationForm({ internshipId, existing, existingCv = null }: P
             ) : (
               <p className="mt-2 text-xs text-muted-foreground">{existingCv ? "Leave empty to keep your current CV. Choose a file only to replace it." : "Choose your latest CV to include with your application."}</p>
             )}
-            <p id="cv-upload-help" className="mt-2 text-xs text-muted-foreground">Private upload · PDF or DOCX, up to 5 MB. Only authorized Jalanin administrators can download your CV.{submittedExisting && " Replacing the CV on a submitted application requires admin re-review."}</p>
+            <p id="cv-upload-help" className="mt-2 text-xs text-muted-foreground">Private upload · PDF or DOCX, up to 5 MB. Only authorised Jalanin administrators can download your CV.{submittedExisting && " Replacing the CV on a submitted application requires admin re-review."}</p>
           </div>
         </section>
 

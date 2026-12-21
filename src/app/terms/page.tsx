@@ -23,8 +23,17 @@ export default function TermsPage() {
           email is how you accept or decline.
         </p>
         <p>
-          Online payment is not part of this platform. Any fees are governed by
-          the quotation terms you receive by email.
+          A website enquiry or an application does not confirm a placement or engagement.
+          Each quotation and the applicable agreement set out the services, obligations and fees.
+          Online payment is not part of this platform.
+        </p>
+        <p>
+          Students, schools, host companies and other partners should provide accurate details and share only materials they have permission to share.
+          We handle the details you send us as described in our <a className="underline" href="/privacy">Privacy Policy</a>.
+        </p>
+        <p>
+          Jalanin is not a migration or immigration adviser. We refer you to licensed professionals.
+          If you have any questions about these terms or a placement, <a className="underline" href="/#contact">contact the placement team</a>.
         </p>
       </div>
     </article>

@@ -50,6 +50,9 @@ export async function POST(request: Request) {
       name: parsed.data.name,
       email: parsed.data.email,
       subject: parsed.data.subject || null,
+      audience: parsed.data.audience,
+      internship: parsed.data.internship || null,
+      privacyConsentedAt: new Date(),
       message: parsed.data.message,
     }).returning({ id: contactSubmissions.id });
     for (const recipient of adminAlertRecipients()) {
@@ -61,6 +64,8 @@ export async function POST(request: Request) {
           name: parsed.data.name,
           email: parsed.data.email,
           subject: parsed.data.subject,
+          audience: parsed.data.audience,
+          internship: parsed.data.internship,
           message: parsed.data.message,
         },
       }, tx);

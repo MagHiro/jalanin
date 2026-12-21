@@ -7,6 +7,7 @@ import { DiscoveryEmptyState } from "@/components/ui/discovery-empty-state";
 import { PublicMotion } from "@/components/motion/public-motion";
 import { ProcessCarousel } from "@/components/motion/process-carousel";
 import { FaqSection } from "@/components/faq/faq-section";
+import { mainSiteLink } from "@/lib/main-site";
 import "./landing.css";
 
 export const revalidate = 120;
@@ -14,8 +15,8 @@ export const revalidate = 120;
 const chapters = [
   { number: "01", href: "#featured", label: "Featured roles" },
   { number: "02", href: "#how-it-works", label: "Application steps" },
-  { number: "03", href: "#faq", label: "Common questions" },
-  { number: "04", href: "#about", label: "About Jalanin" },
+  { number: "03", href: "#faq", label: "Before you apply" },
+  { number: "04", href: "#about", label: "Who we are" },
 ] as const;
 
 function ChapterLabel({ index }: { index: 0 | 1 | 2 | 3 }) {
@@ -42,7 +43,7 @@ export default async function LandingPage() {
           <p data-hero-copy className="origin-kicker"><Compass size={16} aria-hidden="true" /> Internships across Southeast Asia</p>
           <h1 data-hero-copy id="hero-heading"><em>A little further.</em><br />A lot more possible.</h1>
           <p data-hero-copy className="origin-hero-description">
-            Compare roles and dates before you apply. If your application moves forward, we’ll email you a quote.
+            Compare roles and dates before you apply. If your application moves forward, we’ll email you a quote covering your placement, visa, accommodation and on-the-ground support.
           </p>
           <div data-hero-copy className="origin-hero-actions">
             <Link href="/opportunities" className="learn-hero-action origin-hero-action">
@@ -100,7 +101,8 @@ export default async function LandingPage() {
         <header data-scroll-reveal className="personal-contact-heading">
           <ChapterLabel index={3} />
           <h2 id="about-heading">About Jalanin</h2>
-          <p className="landing-about-intro">We help students arrange internships across Southeast Asia. Our team reviews applications and prepares quotes for placements that can go ahead.</p>
+          <p className="landing-about-intro">Jalanin is a Singapore company that helps students complete internships in Indonesia. We find and vet host companies in Jakarta and Bandung, arrange your visa and accommodation, and look after you on the ground, with a team in Singapore and Jakarta.</p>
+          <p><a className="personal-contact-explore" href={mainSiteLink("/contact-us#contact")}>Schools and companies: partner with us <ArrowRight size={17} aria-hidden="true" /></a></p>
         </header>
         <figure className="personal-contact-photo">
           <Image src="/images/singapore.jpg" alt="Singapore’s waterfront and skyline at dusk" fill sizes="(min-width: 1536px) 1440px, 100vw" className="object-cover" />
@@ -111,8 +113,7 @@ export default async function LandingPage() {
             <h3 id="contact-heading">Ask the placement team</h3>
             <p>Not sure a role fits your course or dates? Tell us which internship you’re considering and what you need to check.</p>
           </div>
-          <ContactForm />
-          <p className="personal-contact-privacy">See how we handle your information in our <Link href="/privacy">privacy policy</Link>.</p>
+          <ContactForm replyDays={process.env.CONTACT_REPLY_WORKING_DAYS} />
           <Link href="/opportunities" className="personal-contact-explore">Browse internships <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
       </section>

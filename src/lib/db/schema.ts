@@ -397,6 +397,9 @@ export const contactSubmissions = pgTable(
     name: varchar("name", { length: 120 }).notNull(),
     email: varchar("email", { length: 320 }).notNull(),
     subject: varchar("subject", { length: 200 }),
+    audience: varchar("audience", { length: 20 }),
+    internship: varchar("internship", { length: 254 }),
+    privacyConsentedAt: timestamp("privacy_consented_at", { withTimezone: true }),
     message: text("message").notNull(),
     origin: varchar("origin", { length: 40 }).default("contact-form").notNull(),
     // Enquiry handling state (A3): Open / Handled. Defaults to Open.

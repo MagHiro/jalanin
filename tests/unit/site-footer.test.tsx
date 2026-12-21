@@ -13,19 +13,25 @@ describe("public footer main-site link", () => {
 
       expect(markup).toContain(`<a class="learn-footer-home" href="${url}">`);
       expect(markup).toContain("Back to Jalanin");
-      expect(markup).toContain('aria-label="Jalanin Internship Program — home"');
+      expect(markup).toContain('aria-label="Jalanin Internship Programme — home"');
       expect(markup).not.toContain("Your next chapter starts here.");
     },
   );
 
   it.each([undefined, "", "   ", "/about", "//main.example.org", "https:main.example.org", "javascript:alert(1)", "https://user:pass@main.example.org"])(
-    "keeps the original sign-off for an unset or invalid destination (%s)",
+    "uses the live main website for an unset or invalid destination (%s)",
     (url) => {
       vi.stubEnv("NEXT_PUBLIC_JALANIN_HOME_URL", url);
+      vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://live-jip.example.org");
       const markup = renderToStaticMarkup(<SiteFooter />);
 
-      expect(markup).not.toContain("Back to Jalanin");
-      expect(markup).toContain("Your next chapter starts here.");
+      expect(markup).toContain('href="https://jalanin.com/"');
+      expect(markup).toContain("Back to Jalanin");
     },
   );
+  it("uses the staging main website on staging when no override is set", () => {
+    vi.stubEnv("NEXT_PUBLIC_JALANIN_HOME_URL", "");
+    vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://staging.jalanin.com/");
+    expect(renderToStaticMarkup(<SiteFooter />)).toContain('href="https://staging1.jalanin.com/"');
+  });
 });

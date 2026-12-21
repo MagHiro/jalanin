@@ -13,6 +13,8 @@ test("contact keeps delayed success visible after the submit event has returned"
   await form.getByLabel("Name *", { exact: true }).fill("Contact regression");
   await form.getByLabel("Email *", { exact: true }).fill("contact@example.com");
   await form.getByLabel("Message *", { exact: true }).fill("A delayed response should still succeed.");
+  await form.getByRole("combobox", { name: "I am a *" }).selectOption("Student");
+  await form.getByRole("checkbox").check();
   await form.getByRole("button", { name: "Send message" }).click();
   await expect(form.getByRole("button", { name: "Sending…" })).toBeDisabled();
   releaseResponse();

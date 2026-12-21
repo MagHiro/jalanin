@@ -9,7 +9,7 @@ test("FAQ preserves typography and keyboard interaction at all widths", async ({
     await section.scrollIntoViewIfNeeded();
     await expect(section.getByRole("heading", { level: 2 })).toHaveCSS("font-size", width <= 767 ? "35px" : "37.5px");
     await expect(section.getByRole("heading", { level: 2 })).toHaveCSS("font-weight", "400");
-    await expect(section.locator("details")).toHaveCount(7);
+    await expect(section.locator("details")).toHaveCount(20);
     await expect(section.locator('.faq-graphic[aria-hidden="true"]')).toBeVisible();
     const list = await section.locator(".faq-list").boundingBox();
     expect(list!.width).toBeLessThanOrEqual(1120);

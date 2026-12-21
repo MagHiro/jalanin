@@ -26,7 +26,7 @@ export default async function InternshipDetailPage({ params }: {
   if (!row) notFound();
   const { internship, categoryName } = row;
   const country = COUNTRY_NAMES[internship.countryCode] ?? internship.countryCode;
-  const deadline = internship.applicationDeadline ? new Date(internship.applicationDeadline).toLocaleDateString("en-SG") : null;
+  const deadline = internship.applicationDeadline ? new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" }).format(internship.applicationDeadline) : null;
   const sections = [
     { id: "about-placement", label: "Overview", title: "About this placement", text: internship.description },
     { id: "responsibilities", label: "Responsibilities", title: "What you’ll do", text: internship.responsibilities },

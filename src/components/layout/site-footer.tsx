@@ -1,21 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-
-function mainSiteUrl(value: string | undefined) {
-  const candidate = value?.trim();
-  if (!candidate || !/^https?:\/\//i.test(candidate)) return null;
-
-  try {
-    const url = new URL(candidate);
-    return url.username || url.password ? null : url.href;
-  } catch {
-    return null;
-  }
-}
+import { mainSiteLink } from "@/lib/main-site";
 
 export function SiteFooter() {
-  const homeUrl = mainSiteUrl(process.env.NEXT_PUBLIC_JALANIN_HOME_URL);
+  const homeUrl = mainSiteLink();
 
   return (
     <footer className="learn-footer refined-footer">
@@ -28,8 +17,8 @@ export function SiteFooter() {
       </div>
       <div className="learn-footer-content mx-auto grid gap-10 px-5 py-16 md:grid-cols-[2fr_1fr_1fr] md:px-10">
         <div className="learn-footer-brand">
-          <Link href="/" aria-label="Jalanin Internship Program — home" className="learn-footer-logo">
-            <Image src="/logo.png" alt="Jalanin Internship Program" width={2996} height={688} sizes="220px" />
+          <Link href="/" aria-label="Jalanin Internship Programme — home" className="learn-footer-logo">
+            <Image src="/logo.png" alt="Jalanin Internship Programme" width={2996} height={688} sizes="220px" />
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-7 text-muted-foreground">
             Internship placements across Southeast Asia with personal guidance
@@ -66,8 +55,7 @@ export function SiteFooter() {
         </nav>
       </div>
       <div className="learn-footer-bottom">
-        <span>© {new Date().getFullYear()} Jalanin</span>
-        {homeUrl ? (
+        <span>© {new Date().getFullYear()} Jalanin Pte. Ltd.</span>
           <a className="learn-footer-home" href={homeUrl}>
             <span>
               <span className="learn-footer-home-kicker">Main website</span>
@@ -77,9 +65,6 @@ export function SiteFooter() {
               <ArrowUpRight size={18} />
             </span>
           </a>
-        ) : (
-          <span>Your next chapter starts here.</span>
-        )}
       </div>
     </footer>
   );

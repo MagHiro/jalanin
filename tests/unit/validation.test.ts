@@ -87,23 +87,12 @@ describe("input validation (server source of truth)", () => {
     ).toBe(false);
   });
 
-  it("requires contact message + turnstile token (COM-01/02)", () => {
-    expect(
-      contactInputSchema.safeParse({
-        name: "Kim",
-        email: "kim@example.com",
-        message: "Hello",
-        turnstileToken: "tok",
-      }).success,
-    ).toBe(true);
-    expect(
-      contactInputSchema.safeParse({
-        name: "Kim",
-        email: "kim@example.com",
-        message: "Hello",
-        turnstileToken: "",
-      }).success,
-    ).toBe(false);
+  it("requires a message, a valid audience, a Turnstile token and explicit enquiry consent", () => {
+    const valid = { name: "Kim", email: "kim@example.com", message: "Hello", audience: "School", privacyConsent: true, turnstileToken: "tok" };
+    expect(contactInputSchema.safeParse(valid).success).toBe(true);
+    for (const invalid of [{ message: "" }, { audience: "Other" }, { turnstileToken: "" }, { privacyConsent: false }, { privacyConsent: undefined }, { privacyConsent: "true" }]) {
+      expect(contactInputSchema.safeParse({ ...valid, ...invalid }).success).toBe(false);
+    }
   });
 
   it("validates placement organization/role and dates", () => {

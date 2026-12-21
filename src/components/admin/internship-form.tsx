@@ -106,7 +106,7 @@ export function InternshipForm({
           <label className="field-label"><span>End date *</span>
             <DateInput name="endDate" type="date" ariaLabel="End date" defaultValue={v("endDate")} required /></label>
           <label className="field-label"><span>Application deadline <span className="font-normal text-muted-foreground">(optional, informational)</span></span>
-            <DateInput name="applicationDeadline" type="datetime-local" ariaLabel="Application deadline" defaultValue={v("applicationDeadline")}  /></label>
+            <DateInput name="applicationDeadline" type="date" ariaLabel="Application deadline" defaultValue={v("applicationDeadline")} /></label>
         </div>
       </section>
       <section aria-labelledby="listing-content" className="form-section">

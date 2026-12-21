@@ -33,7 +33,7 @@ export const applicationFormBase = z.object({
   email: emailSchema,
   nationality: z.string().trim().min(1, "Nationality is required.").max(100),
   university: z.string().trim().min(1, "University is required.").max(200),
-  course: z.string().trim().min(1, "Course or program is required.").max(200),
+  course: z.string().trim().min(1, "Course or programme is required.").max(200),
   graduationYear: z
     .coerce
     .number()
@@ -112,17 +112,22 @@ export const internshipInputSchema = z
     requirements: z.string().trim().min(1, "Requirements are required."),
     publicationStatus: z.enum(["Draft", "Published", "Unpublished"]),
     featured: z.boolean().default(false),
-    applicationDeadline: z.string().trim().optional().nullable(),
+    applicationDeadline: isoDate("Application deadline").optional().nullable(),
   })
   .refine((v) => v.startDate <= v.endDate, {
     message: "End date must be on or after the start date.",
     path: ["endDate"],
   });
 
+export const contactAudiences = ["Student", "School", "Company"] as const;
+
 export const contactInputSchema = z.object({
   name: z.string().trim().min(1, "Name is required.").max(120),
   email: emailSchema,
   subject: z.string().trim().max(200).optional().default(""),
+  audience: z.enum(contactAudiences),
+  internship: z.string().trim().max(254).optional(),
+  privacyConsent: z.literal(true, { errorMap: () => ({ message: "Agree to the Privacy Policy before sending your enquiry." }) }),
   message: z.string().trim().min(1, "Message is required.").max(5000),
   turnstileToken: z.string().min(1, "Bot verification is required."),
 });

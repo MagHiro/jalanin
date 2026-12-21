@@ -63,16 +63,17 @@ export function buildEmail(
       return passwordResetEmail({ resetUrl: str("resetUrl") });
     case "contact-notify": {
       // Visitor-supplied content: escape for HTML, keep plain text raw.
-      const name = esc(str("name"));
-      const email = esc(str("email"));
       const subjectField = esc(str("subject"));
       const messageHtml = esc(str("message")).replace(/\n/g, "<br>");
       const subject = `Contact inquiry — ${str("subject") || str("name")}`.replace(/[\r\n]+/g, " ");
-      const body = `Name: ${str("name")}\nEmail: ${str("email")}\n\n${str("message")}`;
+      const details = [`Name: ${str("name")}`, `Email: ${str("email")}`];
+      if (str("audience")) details.push(`Enquirer: ${str("audience")}`);
+      if (str("internship")) details.push(`Internship: ${str("internship")}`);
+      const body = `${details.join("\n")}\n\n${str("message")}`;
       return {
         subject,
         text: body,
-        html: `<p>Name: ${name}<br>Email: ${email}${subjectField ? `<br>Subject: ${subjectField}` : ""}</p><p>${messageHtml}</p>`,
+        html: `<p>${details.map(esc).join("<br>")}${subjectField ? `<br>Subject: ${subjectField}` : ""}</p><p>${messageHtml}</p>`,
       };
     }
     default:
