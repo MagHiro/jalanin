@@ -45,6 +45,7 @@ export function WorkspaceShell({ children, role, items, switchLink, switchLabel,
         { label: "Home", items: items.filter(item => item.href === home) },
         { label: "Management", items: items.filter(item => ["/admin/internships", "/admin/applications", "/admin/students", "/admin/placements"].includes(item.href)) },
         { label: "Communication", items: items.filter(item => ["/admin/contacts", "/admin/notifications"].includes(item.href)) },
+        { label: "Settings", items: items.filter(item => item.href === "/admin/configuration") },
       ]
     : [
         { label: "Your workspace", items: items.filter(item => item.href === home || item.href.startsWith("/dashboard/")) },
