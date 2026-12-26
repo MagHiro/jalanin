@@ -12,7 +12,7 @@ import {
   profiles,
 } from "@/lib/db/schema";
 import { enqueueEmail } from "@/lib/email/outbox";
-import { adminAlertRecipients } from "@/lib/email/provider";
+import { loadNotificationRecipient } from "@/lib/email/notification-recipient";
 import { STATUS_NEXT_STEPS } from "@/lib/email/templates";
 import { applicationRef, appUrl, audit } from "@/lib/utils";
 import { applicationEditSchema, applicationFormBase, applicationFormSchema } from "@/lib/validation/schemas";
@@ -361,20 +361,19 @@ export async function submitApplication(input: {
 
     // Queue admin emails + student confirmation inside the same tx. The
     // dispatcher sends them afterwards; enqueue is idempotent per event_key.
-    for (const recipient of adminAlertRecipients()) {
-      await enqueueEmail({
-        eventKey: `admin-new-application:${appId}:${recipient}`,
-        recipient,
-        templateKey: "admin-new-application",
-        payload: {
-          applicantName,
-          applicantEmail: values.email,
-          internshipTitle: listing[0].title,
-          applicationRef: ref,
-          adminUrl,
-        },
-      }, tx);
-    }
+    const recipient = await loadNotificationRecipient(tx);
+    await enqueueEmail({
+      eventKey: `admin-new-application:${appId}:${recipient}`,
+      recipient,
+      templateKey: "admin-new-application",
+      payload: {
+        applicantName,
+        applicantEmail: values.email,
+        internshipTitle: listing[0].title,
+        applicationRef: ref,
+        adminUrl,
+      },
+    }, tx);
     if (input.userEmail) {
       await enqueueEmail({
         eventKey: `status-change:${appId}:New:${input.idempotencyKey}`,
@@ -488,20 +487,19 @@ export async function editSubmittedApplication(input: {
       .from(internships)
       .where(eq(internships.id, app.internshipId))
       .limit(1);
-    for (const recipient of adminAlertRecipients()) {
-      await enqueueEmail({
-        eventKey: `admin-revision:${app.id}:r${nextRevision}:${recipient}`,
-        recipient,
-        templateKey: "admin-revision",
-        payload: {
-          applicantName: `${app.firstName} ${app.lastName}`.trim(),
-          applicantEmail: app.email,
-          internshipTitle: listing[0]?.title ?? "Internship",
-          applicationRef: ref,
-          adminUrl: appUrl(`/admin/applications/${app.id}`),
-        },
-      }, tx);
-    }
+    const recipient = await loadNotificationRecipient(tx);
+    await enqueueEmail({
+      eventKey: `admin-revision:${app.id}:r${nextRevision}:${recipient}`,
+      recipient,
+      templateKey: "admin-revision",
+      payload: {
+        applicantName: `${app.firstName} ${app.lastName}`.trim(),
+        applicantEmail: app.email,
+        internshipTitle: listing[0]?.title ?? "Internship",
+        applicationRef: ref,
+        adminUrl: appUrl(`/admin/applications/${app.id}`),
+      },
+    }, tx);
 
     await audit({
       actorUserId: input.userId,

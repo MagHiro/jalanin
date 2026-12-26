@@ -12,6 +12,7 @@ import {
   verifyPassword,
 } from "./crypto";
 import { enqueueEmail } from "@/lib/email/outbox";
+import { loadNotificationRecipient } from "@/lib/email/notification-recipient";
 import { appUrl } from "@/lib/utils";
 
 export interface AuthUser {
@@ -62,24 +63,31 @@ export async function createUser(input: {
     // Generic error at the route layer prevents account enumeration.
     throw new AuthServiceError("email_taken", "Could not create the account.");
   }
-  const [row] = await db
-    .insert(users)
-    .values({ email: input.email, passwordHash: await hashPassword(input.password) })
-    .returning();
+  const passwordHash = await hashPassword(input.password);
   const token = newToken();
-  await db.insert(userTokens).values({
-    userId: row.id,
-    purpose: "verify_email",
-    tokenHash: hashToken(token),
-    expiresAt: new Date(Date.now() + VERIFY_EMAIL_TTL_MS),
+  const tokenHash = hashToken(token);
+  return db.transaction(async (tx) => {
+    const [row] = await tx.insert(users).values({ email: input.email, passwordHash }).returning();
+    await tx.insert(userTokens).values({
+      userId: row.id,
+      purpose: "verify_email",
+      tokenHash,
+      expiresAt: new Date(Date.now() + VERIFY_EMAIL_TTL_MS),
+    });
+    await enqueueEmail({
+      eventKey: `verify-email:${row.id}:${tokenHash.slice(0, 16)}`,
+      recipient: row.email,
+      templateKey: "verify-email",
+      payload: { verifyUrl: appUrl(`/auth/verify?token=${token}`) },
+    }, tx);
+    await enqueueEmail({
+      eventKey: `admin-new-registration:${row.id}`,
+      recipient: await loadNotificationRecipient(tx),
+      templateKey: "admin-new-registration",
+      payload: { studentEmail: row.email },
+    }, tx);
+    return { user: toAuthUser(row), verificationToken: token };
   });
-  await enqueueEmail({
-    eventKey: `verify-email:${row.id}:${hashToken(token).slice(0, 16)}`,
-    recipient: row.email,
-    templateKey: "verify-email",
-    payload: { verifyUrl: appUrl(`/auth/verify?token=${token}`) },
-  });
-  return { user: toAuthUser(row), verificationToken: token };
 }
 
 export async function verifyEmailToken(token: string): Promise<AuthUser> {

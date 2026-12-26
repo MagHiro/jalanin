@@ -13,6 +13,8 @@ export function smtpAdminRoutes(options: {
   admin: (request: NextRequest) => Promise<string | null>;
   load: () => Promise<SmtpSettings | null>;
   save: (settings: SmtpSettings) => Promise<void>;
+  loadRecipient: () => Promise<string>;
+  saveRecipient: (email: string) => Promise<void>;
   siteUrl: () => string | undefined;
   adminPath: string;
 }) {
@@ -29,7 +31,8 @@ export function smtpAdminRoutes(options: {
     async GET(request: NextRequest) {
       if (!await options.admin(request)) return json({ message: "Admin sign-in required." }, 403);
       try {
-        return json({ settings: publicSettings(await options.load()) });
+        const [settings, recipient] = await Promise.all([options.load(), options.loadRecipient()]);
+        return json({ settings: publicSettings(settings), recipient });
       } catch {
         return json({ message: "SMTP settings could not be loaded." }, 503);
       }
@@ -42,6 +45,14 @@ export function smtpAdminRoutes(options: {
         if (request.headers.get("origin") !== origin) return json({ message: "Invalid request origin." }, 403);
         const body: unknown = await request.json();
         if (!body || typeof body !== "object" || !("action" in body)) return json({ message: "Invalid request." }, 400);
+        if (body.action === "save-recipient") {
+          const email = "recipient" in body && typeof body.recipient === "string" ? body.recipient.trim() : "";
+          if (email.length > 254 || !/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(email)) {
+            return json({ message: "Enter one valid notification email address." }, 400);
+          }
+          await options.saveRecipient(email);
+          return json({ recipient: email, message: "Default notification recipient saved." });
+        }
         if (body.action === "google") {
           try {
             const flow = startGoogleOAuth(origin, admin);

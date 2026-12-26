@@ -5,7 +5,7 @@ import type { publicSettings } from "../../lib/email/admin-smtp";
 import "./smtp-settings.css";
 
 type Settings = ReturnType<typeof publicSettings>;
-type Result = { settings?: Settings; message?: string; authorise?: string };
+type Result = { settings?: Settings; message?: string; authorise?: string; recipient?: string };
 const endpoint = "/api/admin/smtp-settings";
 
 const googleResults: Record<string, { text: string; error: boolean }> = {
@@ -17,6 +17,7 @@ const googleResults: Record<string, { text: string; error: boolean }> = {
 
 export default function SmtpSettingsPanel() {
   const [settings, setSettings] = useState<Settings>(null);
+  const [recipient, setRecipient] = useState("");
   const [loading, setLoading] = useState(true);
   const [loadFailed, setLoadFailed] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -39,6 +40,7 @@ export default function SmtpSettingsPanel() {
         if (!response.ok) throw new Error();
         const data: Result = await response.json();
         setSettings(data.settings ?? null);
+        setRecipient(data.recipient ?? "");
       } catch {
         if (!controller.signal.aborted) setLoadFailed(true);
       } finally {
@@ -49,12 +51,12 @@ export default function SmtpSettingsPanel() {
     return () => controller.abort();
   }, []);
 
-  async function submit(action: "google" | "test" | "save-manual", form?: HTMLFormElement) {
+  async function submit(action: "google" | "test" | "save-manual" | "save-recipient", form?: HTMLFormElement) {
     const fields = form ? new FormData(form) : [];
     setBusy(true);
     setNotice(action === "google" ? {
       text: googleAttempt || settings?.mode === "google" ? "Retrying Google authorisation…" : "Starting Google authorisation…", error: false,
-    } : { text: "Testing the SMTP connection…", error: false });
+    } : { text: action === "save-recipient" ? "Saving notification recipient…" : "Testing the SMTP connection…", error: false });
     if (action === "google") setGoogleAttempt(true);
     let redirecting = false;
     try {
@@ -68,6 +70,7 @@ export default function SmtpSettingsPanel() {
         return;
       }
       if (response.ok && result.settings) setSettings(result.settings);
+      if (response.ok && result.recipient) setRecipient(result.recipient);
       setNotice({ text: result.message || "The SMTP request could not be completed.", error: !response.ok });
       const password = form?.elements.namedItem("password");
       if (response.ok && password instanceof HTMLInputElement) password.value = "";
@@ -93,6 +96,16 @@ export default function SmtpSettingsPanel() {
         <>
           <p><strong>Connection:</strong> {settings ? `${settings.mode === "google" ? "Gmail" : "Manual SMTP"} connected as ${settings.from}` : "No connection saved in the admin panel."}</p>
           {notice && <p role={notice.error ? "alert" : "status"}>{notice.text}</p>}
+          <form className="smtp-settings-section" onSubmit={(event) => {
+            event.preventDefault();
+            void submit("save-recipient", event.currentTarget);
+          }}>
+            <h3>Form notifications</h3>
+            <p>Receives contact enquiries, registration alerts, and internship application updates for the team.</p>
+            <label>Default notification recipient <input name="recipient" type="email" required maxLength={254}
+              disabled={busy} value={recipient} onChange={(event) => setRecipient(event.target.value)} /></label>
+            <button type="submit" disabled={busy}>Save recipient</button>
+          </form>
           {settings && <button type="button" disabled={busy} onClick={() => void submit("test")}>Test saved connection</button>}
           <div className="smtp-settings-section">
             <h3>Google OAuth</h3>

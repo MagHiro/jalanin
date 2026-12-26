@@ -21,10 +21,13 @@ function setup() {
   transport.create.mockReturnValue(transport);
   transport.verify.mockResolvedValue(true);
   let settings: SmtpSettings | null = null;
+  let recipient = "business@jalanin.com";
   const save = vi.fn(async (value: SmtpSettings) => { settings = value; });
   const routes = smtpAdminRoutes({
     admin: async (request) => request.headers.get("test-admin"),
     load: async () => settings,
+    loadRecipient: async () => recipient,
+    saveRecipient: async (email) => { recipient = email; },
     save, siteUrl: () => origin, adminPath: "/admin/configuration",
   });
   const post = (body: object, requestOrigin = origin, admin = "admin-one") => routes.POST(new NextRequest(endpoint, {
@@ -36,6 +39,19 @@ function setup() {
 afterEach(() => { vi.resetAllMocks(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 
 describe("admin SMTP settings", () => {
+  it("sets one notification recipient independently of SMTP", async () => {
+    const { routes, post, save } = setup();
+    const request = { action: "save-recipient", recipient: " new-inbox@example.com " };
+    expect((await post(request, origin, "")).status).toBe(403);
+    expect((await post(request, "https://unrelated.example")).status).toBe(403);
+    expect((await post({ ...request, recipient: "a@example.com,b@example.com" })).status).toBe(400);
+    expect((await post(request)).status).toBe(200);
+    const response = await routes.GET(new NextRequest(endpoint, { headers: { "test-admin": "admin-one" } }));
+    expect(await response.json()).toMatchObject({ settings: null, recipient: "new-inbox@example.com" });
+    expect(save).not.toHaveBeenCalled();
+    expect(transport.create).not.toHaveBeenCalled();
+  });
+
   it("requires an admin and same-origin request before probing SMTP, and never returns the password", async () => {
     const { post, save } = setup();
     expect((await post(smtp, origin, "")).status).toBe(403);

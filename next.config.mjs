@@ -2,6 +2,9 @@
 const nextConfig = {
   poweredByHeader: false,
   output: "standalone",
+  async rewrites() {
+    return [{ source: "/llm.txt", destination: "/llms.txt" }];
+  },
   experimental: {
     serverActions: {
       bodySizeLimit: "6mb",

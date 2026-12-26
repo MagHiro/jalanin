@@ -1,0 +1,10 @@
+# Jalanin Internship Programme
+
+> The Jalanin Internship Programme website explains the programme and lists currently published internship opportunities.
+
+## Website
+
+- [Programme overview and enquiries](https://internship.jalanin.com/): Learn how the programme works and contact the team.
+- [Internship opportunities](https://internship.jalanin.com/opportunities): Browse current listings.
+- [Privacy policy](https://internship.jalanin.com/privacy): How the programme handles personal information.
+- [Jalanin](https://jalanin.com/): Main website and services.

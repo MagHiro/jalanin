@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db/client";
 import { contactSubmissions } from "@/lib/db/schema";
 import { enqueueEmail } from "@/lib/email/outbox";
-import { adminAlertRecipients } from "@/lib/email/provider";
+import { loadNotificationRecipient } from "@/lib/email/notification-recipient";
 import { clientIp, rateLimit, verifyTurnstile } from "@/lib/security/ratelimit";
 import { contactInputSchema } from "@/lib/validation/schemas";
 import { logServerError } from "@/lib/observability/logger";
@@ -55,21 +55,20 @@ export async function POST(request: Request) {
       privacyConsentedAt: new Date(),
       message: parsed.data.message,
     }).returning({ id: contactSubmissions.id });
-    for (const recipient of adminAlertRecipients()) {
-      await enqueueEmail({
-        eventKey: `contact-notify:${inserted.id}:${recipient}`,
-        recipient,
-        templateKey: "contact-notify",
-        payload: {
-          name: parsed.data.name,
-          email: parsed.data.email,
-          subject: parsed.data.subject,
-          audience: parsed.data.audience,
-          internship: parsed.data.internship,
-          message: parsed.data.message,
-        },
-      }, tx);
-    }
+    const recipient = await loadNotificationRecipient(tx);
+    await enqueueEmail({
+      eventKey: `contact-notify:${inserted.id}:${recipient}`,
+      recipient,
+      templateKey: "contact-notify",
+      payload: {
+        name: parsed.data.name,
+        email: parsed.data.email,
+        subject: parsed.data.subject,
+        audience: parsed.data.audience,
+        internship: parsed.data.internship,
+        message: parsed.data.message,
+      },
+    }, tx);
   });
 
   return NextResponse.json({ ok: true });

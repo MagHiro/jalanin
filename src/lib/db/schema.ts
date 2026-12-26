@@ -31,6 +31,11 @@ const timestamps = {
     .notNull(),
 };
 
+export const notificationRecipient = pgTable("notification_recipient", {
+  id: integer("id").primaryKey(),
+  email: varchar("email", { length: 254 }).notNull(),
+});
+
 export const smtpSettings = pgTable("smtp_settings", {
   id: integer("id").primaryKey(),
   encryptedSettings: text("encrypted_settings").notNull(),

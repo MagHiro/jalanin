@@ -12,7 +12,7 @@ import { requireStudent, AuthError } from "@/lib/auth/require";
 import { getDocumentStore, safeFilename, validateUpload, cvPolicy } from "@/lib/storage/documents";
 import { isStudentEditLocked, type ApplicationStatus } from "@/lib/workflow/transitions";
 import { enqueueEmail } from "@/lib/email/outbox";
-import { adminAlertRecipients } from "@/lib/email/provider";
+import { loadNotificationRecipient } from "@/lib/email/notification-recipient";
 import { appUrl, applicationRef, audit } from "@/lib/utils";
 import { logServerError } from "@/lib/observability/logger";
 
@@ -110,20 +110,19 @@ export async function POST(request: Request) {
           }).onConflictDoNothing({ target: adminNotifications.eventKey });
           const [listing] = await tx.select({ title: internships.title })
             .from(internships).where(eq(internships.id, app.internshipId)).limit(1);
-          for (const recipient of adminAlertRecipients()) {
-            await enqueueEmail({
-              eventKey: `admin-revision:${app.id}:r${revision}:${recipient}`,
-              recipient,
-              templateKey: "admin-revision",
-              payload: {
-                applicantName: `${app.firstName} ${app.lastName}`.trim(),
-                applicantEmail: app.email,
-                internshipTitle: listing?.title ?? "Internship",
-                applicationRef: applicationRef(app.id),
-                adminUrl: appUrl(`/admin/applications/${app.id}`),
-              },
-            }, tx);
-          }
+          const recipient = await loadNotificationRecipient(tx);
+          await enqueueEmail({
+            eventKey: `admin-revision:${app.id}:r${revision}:${recipient}`,
+            recipient,
+            templateKey: "admin-revision",
+            payload: {
+              applicantName: `${app.firstName} ${app.lastName}`.trim(),
+              applicantEmail: app.email,
+              internshipTitle: listing?.title ?? "Internship",
+              applicationRef: applicationRef(app.id),
+              adminUrl: appUrl(`/admin/applications/${app.id}`),
+            },
+          }, tx);
           await audit({
             actorUserId: user.id,
             entityType: "application",

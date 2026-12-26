@@ -61,6 +61,12 @@ export function buildEmail(
       return verifyEmail({ verifyUrl: str("verifyUrl") });
     case "password-reset":
       return passwordResetEmail({ resetUrl: str("resetUrl") });
+    case "admin-new-registration":
+      return {
+        subject: "New internship programme registration",
+        text: `A student registered for the Jalanin Internship Programme with ${str("studentEmail")}.`,
+        html: `<p>A student registered for the Jalanin Internship Programme with ${esc(str("studentEmail"))}.</p>`,
+      };
     case "contact-notify": {
       // Visitor-supplied content: escape for HTML, keep plain text raw.
       const subjectField = esc(str("subject"));

@@ -29,14 +29,6 @@ export function emailReplyTo(): string {
   return process.env.EMAIL_REPLY_TO ?? "internships@jalanin.com";
 }
 
-export function adminAlertRecipients(): string[] {
-  const raw = process.env.ADMIN_ALERT_EMAIL ?? "";
-  return raw
-    .split(",")
-    .map((s) => s.trim())
-    .filter((s) => s.length > 0);
-}
-
 export async function getEmailProvider(): Promise<EmailProvider> {
   const { loadSmtpSettings } = await import("./smtp-settings-store");
   const configured = await loadSmtpSettings();

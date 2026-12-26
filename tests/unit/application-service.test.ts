@@ -53,7 +53,9 @@ vi.mock("@/lib/db/client", () => {
 });
 vi.mock("@/lib/utils", () => ({ applicationRef: vi.fn(), appUrl: vi.fn(), audit: vi.fn() }));
 vi.mock("@/lib/email/outbox", () => ({ enqueueEmail: vi.fn() }));
-vi.mock("@/lib/email/provider", () => ({ adminAlertRecipients: vi.fn() }));
+vi.mock("@/lib/email/notification-recipient", () => ({
+  loadNotificationRecipient: vi.fn().mockResolvedValue("business@jalanin.com"),
+}));
 
 import { saveDraft } from "@/features/applications/service";
 import { DomainError } from "@/lib/errors/domain-error";
