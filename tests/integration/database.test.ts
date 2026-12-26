@@ -112,11 +112,9 @@ describe("database constraints", () => {
     ).rejects.toThrow(/check|constraint|invalid/i);
   });
 
-  it("retires Supabase RLS: no policies remain, authz is application-level", async () => {
+  it("keeps Supabase RLS retired and denies other database roles access to SMTP settings", async () => {
     if (skipped()) return;
-    // Migration 0005 removed every Supabase RLS policy. Authorization is
-    // enforced exclusively in application code (requireStudent/requireAdmin
-    // + ownership checks); the database keeps CHECK/UNIQUE/FK constraints.
+    // The application owns the SMTP table; no row policies grant access to other roles.
     const { rows } = await client.query(
       `SELECT policyname FROM pg_policies WHERE schemaname = 'public'`,
     );
@@ -124,7 +122,7 @@ describe("database constraints", () => {
     const secured = await client.query(
       `SELECT tablename FROM pg_tables WHERE schemaname='public' AND rowsecurity IS TRUE`,
     );
-    expect(secured.rows).toEqual([]);
+    expect(secured.rows).toEqual([{ tablename: "smtp_settings" }]);
   });
 
   it("enforces one active CV metadata record per application", async () => {
