@@ -1,0 +1,22 @@
+.admin-config { container: config / inline-size; }
+.config-panels { display: grid; align-items: start; gap: 24px; margin-top: 24px; }
+.config-panels > section { min-width: 0; container: panel / inline-size; overflow-wrap: anywhere; }
+.config-panels h2 { display: flex; align-items: center; gap: 12px; margin: 0; }
+.config-panels h2 svg { flex: none; color: #102568; }
+.config-panels p { margin: 0; color: #596273; }
+.config-panels h2 + p { margin-top: 12px; }
+.config-panels button { cursor: pointer; white-space: normal; }
+.config-panels button:disabled { cursor: default; opacity: .55; }
+.config-panels [role=alert], .smtp-settings [role=status] { padding: 12px 16px; border-radius: 10px; margin-top: 16px; }
+.config-panels [role=alert] { color: #783808; background: #fff3db; }
+.smtp-settings [role=status] { color: #102568; background: #eef3ff; }
+@container config (min-width: 858px) {
+  .config-panels { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .config-panels h2 + p { min-height: 3.2em; }
+}
+@container config (max-width: 520px) {
+  .config-panels { gap: 16px; margin-top: 16px; }
+}
+@container panel (max-width: 370px) {
+  .config-panels .btn { width: 100%; }
+}

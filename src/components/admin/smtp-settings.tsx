@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { Mail } from "lucide-react";
 import type { publicSettings } from "../../lib/email/admin-smtp";
 import "./smtp-settings.css";
 
@@ -23,6 +24,7 @@ export default function SmtpSettingsPanel() {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ text: string; error: boolean }>();
   const [googleAttempt, setGoogleAttempt] = useState(false);
+  const [feedbackArea, setFeedbackArea] = useState("callback");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -53,6 +55,7 @@ export default function SmtpSettingsPanel() {
 
   async function submit(action: "google" | "test" | "save-manual" | "save-recipient", form?: HTMLFormElement) {
     const fields = form ? new FormData(form) : [];
+    setFeedbackArea(action);
     setBusy(true);
     setNotice(action === "google" ? {
       text: googleAttempt || settings?.mode === "google" ? "Retrying Google authorisation…" : "Starting Google authorisation…", error: false,
@@ -87,32 +90,41 @@ export default function SmtpSettingsPanel() {
   }
 
   const manual = settings?.mode === "manual" ? settings : undefined;
+  const feedback = (area: string) => notice && feedbackArea === area && (
+    <p role={notice.error ? "alert" : "status"}>{notice.text}</p>
+  );
 
   return (
-    <section className="smtp-settings" aria-labelledby="smtp-heading">
-      <h2 id="smtp-heading">SMTP configuration</h2>
-      <p>Connect Gmail with Google OAuth, or enter the details for your SMTP relay. A new connection replaces the current one only after verification.</p>
+    <section className="surface-card smtp-settings" aria-labelledby="smtp-heading">
+      <h2 id="smtp-heading"><Mail size={22} aria-hidden />SMTP configuration</h2>
+      <p>Connect Google or set up a mail server. We verify new connections before replacing the current one.</p>
+      {feedback('callback')}
       {loading ? <p role="status">Loading SMTP configuration…</p> : loadFailed ? <p role="alert">SMTP settings could not be loaded. Reload this page to retry.</p> : (
         <>
-          <p><strong>Connection:</strong> {settings ? `${settings.mode === "google" ? "Gmail" : "Manual SMTP"} connected as ${settings.from}` : "No connection saved in the admin panel."}</p>
-          {notice && <p role={notice.error ? "alert" : "status"}>{notice.text}</p>}
+          <div className="smtp-connection">
+            <strong data-connected={Boolean(settings)}>{settings ? `${settings.mode === "google" ? "Gmail" : "Manual SMTP"} connected` : "No connection saved"}</strong>
+            {settings && <><p>{settings.from}</p>
+              <button className="btn btn-outline" type="button" disabled={busy} onClick={() => void submit("test")}>Test saved connection</button></>}
+            {feedback('test')}
+          </div>
           <form className="smtp-settings-section" onSubmit={(event) => {
             event.preventDefault();
             void submit("save-recipient", event.currentTarget);
           }}>
-            <h3>Form notifications</h3>
-            <p>Receives contact enquiries, registration alerts, and internship application updates for the team.</p>
+            <h3>Team notifications</h3>
+            <p>Send enquiries, registrations and application alerts to this address.</p>
             <label>Default notification recipient <input name="recipient" type="email" required maxLength={254}
               disabled={busy} value={recipient} onChange={(event) => setRecipient(event.target.value)} /></label>
-            <button type="submit" disabled={busy}>Save recipient</button>
+            <button className="btn btn-primary" type="submit" disabled={busy}>Save recipient</button>
+            {feedback('save-recipient')}
           </form>
-          {settings && <button type="button" disabled={busy} onClick={() => void submit("test")}>Test saved connection</button>}
           <div className="smtp-settings-section">
             <h3>Google OAuth</h3>
             <p>Sign in with the Gmail or Google Workspace account that should send email.</p>
-            <button type="button" disabled={busy} onClick={() => void submit("google")}>
+            <button className="btn btn-outline" type="button" disabled={busy} onClick={() => void submit("google")}>
               {settings?.mode === "google" ? "Reconnect Google" : googleAttempt ? "Retry Google authorisation" : "Connect Google"}
             </button>
+            {feedback('google')}
           </div>
           <form className="smtp-settings-section" onSubmit={submitManual}>
             <h3>Manual SMTP</h3>
@@ -122,10 +134,11 @@ export default function SmtpSettingsPanel() {
               <label>Encryption <select name="tls" defaultValue={manual?.tls ?? "starttls"}><option value="starttls">STARTTLS</option><option value="implicit">Implicit TLS</option></select></label>
               <label>Sender email <input name="from" type="email" required maxLength={254} defaultValue={manual?.from} /></label>
               <label>Username <input name="user" maxLength={320} autoComplete="off" defaultValue={manual?.user} /></label>
-              <label>Password <input name="password" type="password" autoComplete="new-password" maxLength={4096}
-                placeholder={manual?.hasPassword ? "Leave blank to keep it for the same relay and username" : undefined} /></label>
+              <label>Password <input name="password" type="password" autoComplete="new-password" maxLength={4096} />
+                {manual?.hasPassword && <small>Leave blank to keep the password for the same relay and username.</small>}</label>
             </fieldset>
-            <button type="submit" disabled={busy}>Test and save manual SMTP</button>
+            <button className="btn btn-primary" type="submit" disabled={busy}>Test and save manual SMTP</button>
+            {feedback('save-manual')}
           </form>
         </>
       )}

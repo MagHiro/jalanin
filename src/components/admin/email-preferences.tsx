@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Bell } from "lucide-react";
 import { notificationGroups, notificationKeys, type Preferences } from "@/lib/email/notification-types";
 import "./email-preferences.css";
 
@@ -42,9 +43,9 @@ export default function EmailPreferences({ initial, save }: {
     }
   }
 
-  return <section className="email-prefs" aria-labelledby="email-prefs-title">
-    <h2 id="email-prefs-title">Email notifications</h2>
-    <p>Choose which emails the internship site sends. Dashboard notifications are unaffected.</p>
+  return <section className="surface-card email-prefs" aria-labelledby="email-prefs-title">
+    <h2 id="email-prefs-title"><Bell size={22} aria-hidden />Email notifications</h2>
+    <p>Choose which emails to send. Dashboard notifications stay the same.</p>
     <div className="email-prefs-actions">
       <strong>{notificationKeys.length - disabled.length} of {notificationKeys.length} on</strong>
       <button type="button" disabled={busy || !disabled.length} onClick={() => change([])}>Turn all on</button>
@@ -61,12 +62,12 @@ export default function EmailPreferences({ initial, save }: {
       })}
     </fieldset>)}
     {warnings && <p role="alert">{warnings}</p>}
-    <p>Turning an email off cancels pending messages of that type. Emails already sending may still arrive. Turning it back on only applies to new events.</p>
-    <div className="email-prefs-actions">
-      <button className="email-prefs-save" type="button" disabled={busy || !dirty} onClick={submit}>{busy ? 'Saving…' : 'Save email preferences'}</button>
-      <button type="button" disabled={busy || !dirty} onClick={() => change(saved.disabled)}>Discard changes</button>
-      <span role="status">{notice || (dirty && !busy ? 'Unsaved changes' : '')}</span>
+    <p className="email-prefs-note">Switching off an email cancels pending messages. Emails already being sent may still arrive. Switching it back on only affects new events.</p>
+    <div className="email-prefs-footer">
+      <button className="btn btn-primary" type="button" disabled={busy || !dirty} onClick={submit}>{busy ? 'Saving…' : 'Save email preferences'}</button>
+      <button className="btn btn-outline" type="button" disabled={busy || !dirty} onClick={() => change(saved.disabled)}>Discard changes</button>
     </div>
+    <span role="status">{notice || (dirty && !busy ? 'Unsaved changes' : '')}</span>
     {error && <p role="alert">{error}</p>}
   </section>;
 }
