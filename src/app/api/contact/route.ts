@@ -34,8 +34,7 @@ export async function POST(request: Request) {
     );
   }
 
-  // Server-side Turnstile verification (COM-02). Test keys from .env.example
-  // always pass via Cloudflare; missing/invalid tokens fail safely.
+  // Bind production Turnstile tokens to the programme hostname and contact form.
   const human = await verifyTurnstile(parsed.data.turnstileToken, ip === "unknown" ? undefined : ip);
   if (!human) {
     return NextResponse.json(

@@ -1,25 +1,25 @@
 "use client";
 
 import { useId, useState } from "react";
-import Script from "next/script";
 import Link from "next/link";
+import { Turnstile } from "./turnstile";
 
 export function ContactForm() {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
   const [consent, setConsent] = useState(false);
+  const [token, setToken] = useState("");
+  const [verificationAttempt, setVerificationAttempt] = useState(0);
   const consentId = useId();
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!token || !consent || state === "sending") return;
     const formElement = e.currentTarget;
     setState("sending");
     setError(null);
     const form = new FormData(formElement);
-    // Turnstile widget token: rendered by the widget script when configured.
-    const token =
-      form.get("cf-turnstile-response") || "";
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -30,7 +30,7 @@ export function ContactForm() {
           subject: form.get("subject"),
           privacyConsent: form.get("privacyConsent") === "yes",
           message: form.get("message"),
-          turnstileToken: token || "dev-bypass-missing-widget",
+          turnstileToken: token,
         }),
       });
       const data = (await res.json()) as { ok?: boolean; error?: string };
@@ -38,6 +38,8 @@ export function ContactForm() {
       formElement.reset();
       setState("sent");
     } catch (err) {
+      setToken("");
+      setVerificationAttempt((attempt) => attempt + 1);
       setState("error");
       setError(err instanceof Error ? err.message : "Submission failed.");
     }
@@ -72,13 +74,9 @@ export function ContactForm() {
         <span>Message *</span>
         <textarea name="message" required maxLength={5000} rows={5} className="field" placeholder="Include the listing link if you have it." />
       </label>
-      {siteKey ? (
-        <div
-          className="cf-turnstile"
-          data-sitekey={siteKey}
-          data-theme="light"
-        />
-      ) : null}
+      {siteKey ? <Turnstile key={verificationAttempt} siteKey={siteKey} onToken={setToken} /> : (
+        <p role="status">Verification is unavailable. Please email us directly.</p>
+      )}
       {state === "error" && error && (
         <p role="alert" className="alert alert-error">{error}</p>
       )}
@@ -88,17 +86,11 @@ export function ContactForm() {
       </div>
       <button
         type="submit"
-        disabled={state === "sending" || !consent}
+        disabled={state === "sending" || !consent || !token}
         className="btn btn-primary w-full sm:w-auto"
       >
         {state === "sending" ? "Sending…" : "Send message"}
       </button>
-      {siteKey ? (
-        <Script
-          src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-          strategy="afterInteractive"
-        />
-      ) : null}
     </form>
   );
 }

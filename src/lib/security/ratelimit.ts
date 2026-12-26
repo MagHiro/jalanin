@@ -52,10 +52,12 @@ export async function verifyTurnstile(
   remoteIp?: string,
 ): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret || (process.env.NODE_ENV === "production" && /^[123]x0{10,}/.test(secret))) {
+  const production = process.env.NODE_ENV === "production";
+  if (!secret || (production && /^[123]x0{10,}/.test(secret))) {
     return false;
   }
   try {
+    const hostname = production ? new URL(process.env.NEXT_PUBLIC_APP_URL ?? "").hostname : null;
     const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
       method: "POST",
       headers: { "content-type": "application/x-www-form-urlencoded" },
@@ -66,8 +68,9 @@ export async function verifyTurnstile(
       }),
       signal: AbortSignal.timeout(8000),
     });
-    const data = (await res.json()) as { success?: boolean };
-    return data.success === true;
+    if (!res.ok) return false;
+    const data = (await res.json()) as { success?: boolean; action?: string; hostname?: string };
+    return data.success === true && (!production || (data.hostname === hostname && data.action === "contact_enquiry"));
   } catch {
     return false;
   }
