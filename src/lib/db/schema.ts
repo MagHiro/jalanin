@@ -31,6 +31,12 @@ const timestamps = {
     .notNull(),
 };
 
+export const emailPreferences = pgTable("email_preferences", {
+  id: integer("id").primaryKey(),
+  disabled: text("disabled").array().notNull().default([]),
+  revision: integer("revision").notNull().default(0),
+});
+
 export const notificationRecipient = pgTable("notification_recipient", {
   id: integer("id").primaryKey(),
   email: varchar("email", { length: 254 }).notNull(),

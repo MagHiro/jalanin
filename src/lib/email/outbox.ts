@@ -5,6 +5,8 @@ import { and, asc, eq, lte, sql } from "drizzle-orm";
 import { logServerError } from "@/lib/observability/logger";
 import { getEmailProvider } from "./provider";
 import { buildEmail } from "./dispatcher-templates";
+import { loadPreferences } from "./preferences";
+import { notificationKey } from "./notification-types";
 
 /**
  * Enqueue an email exactly once per event_key. Concurrent callers racing on
@@ -19,15 +21,18 @@ export async function enqueueEmail(input: {
   payload: Record<string, unknown>;
   runAfterMinutes?: number;
 }, tx?: Transaction): Promise<void> {
+  if (!tx) return db.transaction(connection => enqueueEmail(input, connection));
+  const { disabled } = await loadPreferences(tx);
+  const suppressed = disabled.includes(notificationKey(input.templateKey, input.payload));
   const next = new Date(Date.now() + (input.runAfterMinutes ?? 0) * 60000);
-  await (tx ?? db)
+  await tx
     .insert(notificationOutbox)
     .values({
       eventKey: input.eventKey,
       recipient: input.recipient,
       templateKey: input.templateKey,
-      payload: input.payload,
-      status: "queued",
+      payload: suppressed ? {} : input.payload,
+      status: suppressed ? "suppressed" : "queued",
       nextAttemptAt: next,
     })
     .onConflictDoNothing({ target: notificationOutbox.eventKey });

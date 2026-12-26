@@ -1,0 +1,19 @@
+.email-prefs { max-width: 48rem; margin: 24px 0 40px; color: #243854; line-height: 1.5; }
+.email-prefs p { color: #50607a; margin: 12px 0; }
+.email-prefs fieldset { margin: 22px 0; min-width: 0; padding: 0 16px 4px; border: 1px solid #dce3ee; border-radius: 14px; }
+.email-prefs legend { padding: 0 6px; font-weight: 650; }
+.email-prefs label { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 0; cursor: pointer; }
+.email-prefs label + label { border-top: 1px solid #edf0f6; }
+.email-prefs label span:first-child { margin-right: auto; }
+.email-prefs label span + span { color: #50607a; font-size: 13px; }
+.email-prefs input[role=switch] { appearance: none; flex: none; width: 42px; height: 24px; cursor: pointer; background: #6a778e; border: 0; border-radius: 20px; padding: 3px; }
+.email-prefs input[role=switch]::before { content: ''; display: block; width: 18px; height: 18px; background: white; border-radius: 50%; }
+.email-prefs input[role=switch]:checked { background: #224fa7; }
+.email-prefs input[role=switch]:checked::before { transform: translateX(18px); }
+.email-prefs :focus-visible { outline: 3px solid #4775c5; outline-offset: 3px; }
+.email-prefs-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.email-prefs-actions strong { margin-right: auto; }
+.email-prefs-actions button { border: 1px solid #ced7e6; border-radius: 9px; padding: 10px 14px; font-weight: 600; cursor: pointer; }
+.email-prefs-actions .email-prefs-save { color: white; background: #142755; border-color: #142755; }
+.email-prefs-actions button:disabled { opacity: .55; cursor: default; }
+.email-prefs [role=alert] { color: #783808; background: #fff3db; padding: 12px; border-radius: 10px; }

@@ -2,7 +2,8 @@
 // transactional submit, revision persistence, ownership, constraint posture.
 // Requires a live PostgreSQL (local: pnpm db:start).
 //   DATABASE_URL=postgresql://jalanin:local_password@127.0.0.1:5432/jalanin pnpm test
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
+vi.mock('server-only', () => ({}));
 import { Client } from "pg";
 
 const connectionString = process.env.DATABASE_URL ?? "";
@@ -122,7 +123,34 @@ describe("database constraints", () => {
     const secured = await client.query(
       `SELECT tablename FROM pg_tables WHERE schemaname='public' AND rowsecurity IS TRUE`,
     );
-    expect(secured.rows).toEqual([{ tablename: "smtp_settings" }]);
+    expect(secured.rows.map(row => row.tablename).sort()).toEqual(['email_preferences', 'notification_recipient', 'smtp_settings']);
+  });
+
+  it('suppresses disabled email types, cancels retries and never replays them', async () => {
+    if (skipped()) return;
+    const { enqueueEmail } = await import('@/lib/email/outbox');
+    const { loadPreferences, updatePreferences } = await import('@/lib/email/preferences');
+    const { notificationKeys } = await import('@/lib/email/notification-types');
+    const admin = '00000000-0000-0000-0000-000000000101';
+    const send = (eventKey: string, status: string) => enqueueEmail({ eventKey, templateKey: 'status-change', recipient: 'test@example.com', payload: { status } });
+    const initial = await loadPreferences();
+    expect(initial.disabled).toEqual([]);
+    expect(new Set(notificationKeys).size).toBe(13);
+    await expect(updatePreferences(admin, { ...initial, disabled: ['typo'] })).rejects.toThrow();
+    await send('test:1', 'Accepted');
+    await send('test:2', 'Rejected');
+    const saved = await updatePreferences(admin, { ...initial, disabled: ['status-change:Accepted'] });
+    expect(await updatePreferences(admin, initial)).toBeNull();
+    await send('test:3', 'Accepted');
+    const rows = async () => (await client.query("select status from notification_outbox where event_key like 'test:%' order by event_key")).rows.map(row => row.status);
+    expect(await rows()).toEqual(['suppressed', 'queued', 'suppressed']);
+    const allOff = await updatePreferences(admin, { ...saved, disabled: notificationKeys });
+    await enqueueEmail({eventKey:'test:4', templateKey:'password-reset', recipient:'test@example.com', payload:{resetUrl:'sensitive'}});
+    expect((await client.query("select payload from notification_outbox where event_key='test:4'")).rows[0].payload).toEqual({});
+    await updatePreferences(admin, { ...allOff, disabled: [] });
+    await send('test:1', 'Accepted');
+    await send('test:5', 'Accepted');
+    expect(await rows()).toEqual(['suppressed','suppressed','suppressed','suppressed','queued']);
   });
 
   it("enforces one active CV metadata record per application", async () => {
