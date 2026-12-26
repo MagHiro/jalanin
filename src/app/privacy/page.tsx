@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { publicMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Privacy Policy", description: "How Jalanin Pte. Ltd. handles your personal data." };
+export const metadata: Metadata = publicMetadata("/privacy", "Privacy Policy", "How Jalanin Pte. Ltd. handles your personal data when you use the Jalanin Internship Programme website.");
 export const dynamic = "force-dynamic";
 
 export default function PrivacyPage() {

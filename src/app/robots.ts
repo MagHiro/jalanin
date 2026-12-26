@@ -1,15 +1,15 @@
 import type { MetadataRoute } from "next";
+import { siteOrigin } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
-  const base = (process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
   return {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/opportunities"],
-        disallow: ["/admin", "/dashboard", "/apply", "/auth", "/api"],
+        allow: "/",
+        disallow: ["/admin", "/dashboard", "/apply", "/auth", "/api", "/dev"],
       },
     ],
-    sitemap: `${base}/sitemap.xml`,
+    sitemap: `${siteOrigin}/sitemap.xml`,
   };
 }

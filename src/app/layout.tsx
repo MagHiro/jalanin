@@ -7,6 +7,7 @@ import "./public-theme.css";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { RouteFrame } from "@/components/layout/route-frame";
+import { siteDescription, siteOrigin } from "@/lib/seo";
 
 const googleSansFlex = localFont({
   src: "./fonts/google-sans-flex-latin.woff2",
@@ -16,15 +17,12 @@ const googleSansFlex = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
-  ),
+  metadataBase: new URL(siteOrigin),
   title: {
     default: "Jalanin Internships — Southeast Asia Internship Placements",
     template: "%s · Jalanin Internships",
   },
-  description:
-    "Browse internship placements across Southeast Asia, apply with guidance, and receive a custom quotation.",
+  description: siteDescription,
   icons: { icon: "/favicon.ico", shortcut: "/favicon.ico" },
 };
 

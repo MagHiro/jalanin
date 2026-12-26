@@ -12,11 +12,7 @@ import { DiscoveryEmptyState } from "@/components/ui/discovery-empty-state";
 import { Reveal } from "@/components/motion/reveal";
 import { WorkspaceSelect } from "@/components/ui/workspace-select";
 import { DestinationMotion } from "@/components/motion/destination-motion";
-
-export const metadata: Metadata = {
-  title: "Browse internships",
-  description: "Search and filter published internship placements across Southeast Asia.",
-};
+import { publicMetadata } from "@/lib/seo";
 
 const PAGE_SIZE = 12;
 
@@ -26,6 +22,15 @@ interface SearchParams {
   category?: string;
   sort?: string;
   page?: string;
+}
+
+export function generateMetadata({ searchParams }: { searchParams: SearchParams }): Metadata {
+  const { q, country, category, sort, page } = searchParams;
+  const variant = Boolean(q || country || category || (sort && sort !== "newest") || (page && page !== "1"));
+  return {
+    ...publicMetadata("/opportunities", "Browse internship opportunities", "Search published internships across Southeast Asia by destination and category. View placement dates, responsibilities, requirements and how to apply."),
+    robots: { index: !variant, follow: true },
+  };
 }
 
 export default async function OpportunitiesPage({

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Terms of service",
   description: "Terms for using the Jalanin internship platform.",
+  robots: { index: false, follow: true },
 };
 
 // DRAFT legal copy (B07 release blocker) — see privacy page note.

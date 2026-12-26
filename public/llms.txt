@@ -1,10 +1,13 @@
 # Jalanin Internship Programme
 
-> The Jalanin Internship Programme website explains the programme and lists currently published internship opportunities.
+> The Jalanin Internship Programme helps students arrange placements across Southeast Asia. Students can browse without an account and sign in when they are ready to apply.
 
 ## Website
 
-- [Programme overview and enquiries](https://internship.jalanin.com/): Learn how the programme works and contact the team.
-- [Internship opportunities](https://internship.jalanin.com/opportunities): Browse current listings.
+- [Programme overview](https://internship.jalanin.com/): Learn how Jalanin helps students with internships.
+- [How to apply](https://internship.jalanin.com/#how-it-works): Review the application process.
+- [Frequently asked questions](https://internship.jalanin.com/#faq): Read common questions before applying.
+- [Internship opportunities](https://internship.jalanin.com/opportunities): Browse currently published roles, locations and placement dates.
+- [Contact the placement team](https://internship.jalanin.com/#contact): Ask about placements, course requirements or dates.
 - [Privacy policy](https://internship.jalanin.com/privacy): How the programme handles personal information.
 - [Jalanin](https://jalanin.com/): Main website and services.

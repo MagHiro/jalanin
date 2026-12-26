@@ -4,25 +4,27 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getPublishedInternshipBySlug, COUNTRY_NAMES } from "@/features/internships/service";
 import { InternshipDetailMotion } from "@/components/motion/internship-detail-motion";
+import { opportunityPath, publicMetadata } from "@/lib/seo";
+import { cache } from "react";
 import "./detail.css";
 
 export const revalidate = 120;
+const getListing = cache(getPublishedInternshipBySlug);
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const row = await getPublishedInternshipBySlug(params.slug);
-  if (!row) return { title: "Internship not found" };
-  return {
-    title: row.internship.title,
-    description: `${row.internship.title} in ${row.internship.city}, ${COUNTRY_NAMES[row.internship.countryCode] ?? row.internship.countryCode}. Apply with a custom quotation.`,
-    alternates: { canonical: `/opportunities/${row.internship.slug}` },
-  };
+  const row = await getListing(params.slug);
+  if (!row) notFound();
+  const { internship } = row;
+  const location = `${internship.city}, ${COUNTRY_NAMES[internship.countryCode] ?? internship.countryCode}`;
+  return publicMetadata(opportunityPath(internship.slug), `${internship.title} in ${location}`,
+    `Explore the ${internship.title} placement in ${location}. Check dates, responsibilities and requirements, and apply through Jalanin.`);
 }
 
 export default async function InternshipDetailPage({ params }: {
   params: { slug: string };
 }) {
   // Public detail pages never expose unpublished listings (JOB-09).
-  const row = await getPublishedInternshipBySlug(params.slug);
+  const row = await getListing(params.slug);
   if (!row) notFound();
   const { internship, categoryName } = row;
   const country = COUNTRY_NAMES[internship.countryCode] ?? internship.countryCode;

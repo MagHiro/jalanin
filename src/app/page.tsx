@@ -8,9 +8,12 @@ import { PublicMotion } from "@/components/motion/public-motion";
 import { ProcessCarousel } from "@/components/motion/process-carousel";
 import { FaqSection } from "@/components/faq/faq-section";
 import { mainSiteLink } from "@/lib/main-site";
+import { publicMetadata, siteDescription, siteName, siteOrigin } from "@/lib/seo";
 import "./landing.css";
 
 export const revalidate = 120;
+const homeTitle = "Internships in Southeast Asia | Jalanin Internship Programme";
+export const metadata = { ...publicMetadata("/", homeTitle, siteDescription), title: { absolute: homeTitle } };
 
 const chapters = [
   { number: "01", href: "#featured", label: "Featured roles" },
@@ -26,8 +29,18 @@ function ChapterLabel({ index }: { index: 0 | 1 | 2 | 3 }) {
 
 export default async function LandingPage() {
   const featured = await listFeaturedInternships(6);
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteName,
+    url: `${siteOrigin}/`,
+    description: siteDescription,
+    inLanguage: "en",
+    publisher: { "@type": "Organization", "@id": "https://jalanin.com/#organisation", name: "Jalanin", url: "https://jalanin.com/" },
+  };
   return (
     <PublicMotion className="landing-guide">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <section aria-labelledby="hero-heading" className="learn-hero origin-hero">
         <figure className="origin-hero-media" data-hero-visual>
           <Image src="/images/work-together.jpg" alt="People collaborating around a table with laptops in a shared workspace" fill priority sizes="100vw" className="object-cover" />
