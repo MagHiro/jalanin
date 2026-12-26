@@ -1,0 +1,4 @@
+import { smtpAdmin } from "@/lib/email/smtp-admin";
+
+export const dynamic = "force-dynamic";
+export const GET = smtpAdmin.callback;

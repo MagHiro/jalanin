@@ -31,6 +31,11 @@ const timestamps = {
     .notNull(),
 };
 
+export const smtpSettings = pgTable("smtp_settings", {
+  id: integer("id").primaryKey(),
+  encryptedSettings: text("encrypted_settings").notNull(),
+});
+
 export const profiles = pgTable("profiles", {
   userId: uuid("user_id").primaryKey(),
   displayName: text("display_name"),

@@ -1,0 +1,12 @@
+.smtp-settings { max-width: 48rem; line-height: 1.55; }
+.smtp-settings h2 { font-size: 1.5rem; font-weight: 650; }
+.smtp-settings h3 { font-size: 1.15rem; font-weight: 650; }
+.smtp-settings p { margin: .65rem 0; }
+.smtp-settings-section { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid currentColor; }
+.smtp-settings fieldset { padding: 0; margin: 1rem 0; border: 0; display: grid; gap: .85rem; }
+.smtp-settings label { display: grid; gap: .25rem; }
+.smtp-settings :is(input, select, button) { border: 1px solid currentColor; border-radius: .35rem; padding: .55rem .75rem; font: inherit; color: inherit; background: transparent; }
+.smtp-settings :is(input, select) { width: 100%; max-width: 28rem; }
+.smtp-settings button { font-weight: 600; cursor: pointer; }
+.smtp-settings button:disabled { opacity: .55; cursor: wait; }
+.smtp-settings [role="alert"] { font-weight: 650; }

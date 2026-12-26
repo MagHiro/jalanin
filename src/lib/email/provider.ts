@@ -37,7 +37,13 @@ export function adminAlertRecipients(): string[] {
     .filter((s) => s.length > 0);
 }
 
-export function getEmailProvider(): EmailProvider {
+export async function getEmailProvider(): Promise<EmailProvider> {
+  const { loadSmtpSettings } = await import("./smtp-settings-store");
+  const configured = await loadSmtpSettings();
+  if (configured) {
+    const { SmtpEmailProvider } = await import("./smtp");
+    return new SmtpEmailProvider(configured);
+  }
   const kind = (process.env.EMAIL_PROVIDER ?? "smtp").toLowerCase();
   if (kind === "log") {
     if (process.env.NODE_ENV === "production") {

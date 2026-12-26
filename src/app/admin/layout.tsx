@@ -42,6 +42,7 @@ export default async function AdminLayout({
           { href: "/admin/placements", label: "Placements", icon: "✦" },
           { href: "/admin/contacts", label: "Contact inbox", icon: "✉" },
           { href: "/admin/notifications", label: "Notifications", icon: "●", badge: unread },
+          { href: "/admin/configuration", label: "Admin configuration", icon: "⚙" },
         ]}
       >{children}</WorkspaceShell>
   );

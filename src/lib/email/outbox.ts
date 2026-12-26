@@ -54,7 +54,6 @@ const COMPLETION_RESERVE_MS = 2_000;
  */
 export async function dispatchDueEmails(limit = 25): Promise<DispatchOutcome> {
   const deadline = Date.now() + DISPATCH_BUDGET_MS;
-  const provider = getEmailProvider();
   const due = await db
     .select()
     .from(notificationOutbox)
@@ -66,6 +65,8 @@ export async function dispatchDueEmails(limit = 25): Promise<DispatchOutcome> {
     )
     .orderBy(asc(notificationOutbox.nextAttemptAt))
     .limit(Math.max(0, Math.min(100, Math.floor(limit))));
+  if (!due.length) return { processed: 0, sent: 0, failed: 0 };
+  const provider = await getEmailProvider();
 
   let processed = 0;
   let sent = 0;

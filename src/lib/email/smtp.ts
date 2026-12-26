@@ -6,6 +6,7 @@ import type {
 } from "./provider";
 import { emailFrom } from "./provider";
 import { logServerError } from "@/lib/observability/logger";
+import { smtpTransport, type SmtpSettings } from "./admin-smtp";
 
 export interface SmtpOptions {
   host: string;
@@ -18,9 +19,10 @@ export interface SmtpOptions {
 /** SMTP implementation (Mailpit in local dev; production SMTP host). */
 export class SmtpEmailProvider implements EmailProvider {
   readonly name = "smtp";
-  private transporter: nodemailer.Transporter;
+  private transporter?: nodemailer.Transporter;
 
-  constructor(private options: SmtpOptions) {
+  constructor(private options: SmtpOptions | SmtpSettings) {
+    if ("mode" in options) return;
     this.transporter = nodemailer.createTransport({
       host: options.host,
       port: options.port,
@@ -37,9 +39,12 @@ export class SmtpEmailProvider implements EmailProvider {
 
   async send(input: SendEmailInput): Promise<SendEmailResult> {
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let transport: nodemailer.Transporter | undefined;
     try {
-      const info = await Promise.race([this.transporter.sendMail({
-        from: emailFrom(),
+      const settings = "mode" in this.options ? this.options : null;
+      transport = settings ? await smtpTransport(settings) : this.transporter!;
+      const info = await Promise.race([transport.sendMail({
+        from: settings?.from ?? emailFrom(),
         to: input.to,
         subject: input.subject,
         text: input.text,
@@ -49,7 +54,7 @@ export class SmtpEmailProvider implements EmailProvider {
         timer = setTimeout(() => {
           // Best effort only: timeout cannot retract mail already accepted.
           reject(new Error("SMTP deadline exceeded."));
-          this.transporter.close();
+          transport?.close();
         }, 8_000);
       })]);
       return { ok: true, providerMessageId: String(info.messageId ?? "") };
@@ -61,6 +66,7 @@ export class SmtpEmailProvider implements EmailProvider {
       };
     } finally {
       clearTimeout(timer);
+      if ("mode" in this.options) transport?.close();
     }
   }
 }
