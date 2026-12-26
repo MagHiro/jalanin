@@ -1,0 +1,162 @@
+/* Shared rhythm and surfaces for the internship guide and student entry points. */
+.public-site, .auth-calm {
+  --public-navy: #102568;
+  --public-tint: #e8effc;
+  --public-radius: clamp(16px, 1.6vw, 24px);
+  --public-inset: clamp(18px, 3vw, 40px);
+  --public-space: clamp(56px, 7vw, 100px);
+  --public-title: clamp(2.125rem, 3.4vw, 3.125rem);
+}
+
+.public-site .public-main { padding-bottom: var(--public-space); }
+.public-site .public-main-home { padding-bottom: 0; }
+.public-main :is(.destination-directory, .placement-detail) { padding-block: 0; }
+.public-main :is(.destination-directory, .placement-detail, .public-legal-layout, .learn-application) {
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+.public-main :is(.destination-intro, .placement-hero, .public-legal-layout, .learn-application-heading) h1,
+.public-main .landing-guide :is(.featured-internships-heading, .learn-process-heading, .faq-heading, .personal-contact-heading) h2,
+.refined-footer .learn-footer-invitation h2, .auth-calm .auth-calm-form h1 {
+  color: var(--public-navy);
+  font-size: var(--public-title);
+  font-weight: 560;
+  line-height: 1.1;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.public-main :is(.destination-intro, .placement-hero) h1 { font-size: clamp(2.25rem, 4.4vw, 4rem); }
+.auth-calm .auth-calm-form h1 { font-size: clamp(2rem, 3vw, 2.625rem); }
+.public-main :is(.destination-kicker, .placement-kicker, .landing-chapter-label, .featured-role-action, .destination-details),
+.public-site .refined-footer .learn-footer-kicker {
+  color: var(--public-navy);
+  font-weight: 600;
+}
+
+/* Keep the full-width photograph, route illustration and numbered guide. */
+.public-main .landing-guide .origin-hero h1 {
+  font-size: clamp(2.25rem, 6vw, 5.25rem);
+  font-weight: 540;
+  line-height: 1.04;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.public-main .landing-guide .origin-hero h1 em { color: #d6e6ff; }
+.landing-guide .origin-hero-description { color: #f2f6ff; max-width: 54ch; text-wrap: pretty; }
+.landing-guide .landing-index ol {
+  border-radius: 0 0 var(--public-radius) var(--public-radius);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgb(16 37 104 / .05);
+}
+.landing-guide .landing-index a { font-weight: 550; overflow-wrap: anywhere; }
+.landing-guide .landing-index-number { color: var(--muted-foreground); font-size: .875rem; }
+.landing-guide .landing-chapter-label span { background: var(--public-tint); border: none; }
+.public-main .landing-guide :is(.featured-internships, .learn-process, .jalanin-faq, .personal-contact) {
+  padding-block: var(--public-space);
+  scroll-margin-top: 0;
+}
+.landing-guide .personal-contact-panel, .public-main .placement-content h2 { scroll-margin-top: 0; }
+.public-main .landing-guide :is(.learn-process-panel, .personal-contact-panel, .personal-contact-photo),
+.public-main :is(.destination-photo, .destination-filters, .placement-application, .form-section) {
+  border-radius: var(--public-radius);
+}
+.landing-guide .personal-contact-panel { box-shadow: var(--shadow-float); }
+.public-main .jalanin-faq .faq-item summary { font-weight: 520; color: var(--foreground); }
+.public-main .jalanin-faq .faq-item:is(:hover, [open]) summary { color: var(--public-navy); }
+.landing-guide .faq-answer p { color: var(--muted-foreground); line-height: 1.75; }
+
+/* Listings share the same title, link and interaction hierarchy on both routes. */
+.public-main .landing-guide .featured-role-row, .public-main .destination-roles > li {
+  border: 1px solid var(--border);
+  border-radius: calc(var(--public-radius) - 4px);
+  overflow-wrap: anywhere;
+}
+.public-main .landing-guide .featured-role-row:is(:hover, :focus-within),
+.public-main .destination-roles > li:is(:hover, :focus-within) {
+  border-color: var(--border-strong);
+  box-shadow: 0 6px 20px rgb(16 37 104 / .06);
+}
+.public-main :is(.featured-role-row, .destination-role-title) h3 {
+  font-weight: 600;
+  font-size: 1.125rem;
+  letter-spacing: -.015em;
+  line-height: 1.35;
+  color: var(--foreground);
+}
+.public-main .destination-role-title h3, .public-main .destination-results-heading h2 {
+  font-size: clamp(1.25rem, 1.65vw, 1.5rem);
+  font-weight: 580;
+}
+.destination-directory .destination-sidebar nav > a {
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 1rem;
+}
+.destination-directory .destination-sidebar nav > a:is(:hover, [aria-current]),
+.public-site .public-legal-layout nav a[aria-current] {
+  color: var(--public-navy);
+  background: var(--public-tint);
+  font-weight: 600;
+}
+.public-main :is(.destination-filters, .placement-application, .form-section) {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.public-main .destination-filters { padding: var(--public-inset); }
+.public-main .placement-detail .placement-application h2 { color: var(--public-navy); font-weight: 600; }
+.public-main .placement-content h2, .public-main .public-legal-layout h2 {
+  color: var(--public-navy);
+  font-size: clamp(1.5rem, 2.25vw, 2rem);
+  letter-spacing: -.025em;
+  line-height: 1.2;
+  font-weight: 560;
+}
+.public-main .placement-content .placement-section-copy { line-height: 1.75; color: var(--foreground); }
+.public-main .public-legal-layout { gap: var(--public-inset); }
+.public-legal-layout article { min-width: 0; }
+.public-main .public-legal-layout article h2 { margin-top: 1.75em; }
+
+/* Form controls retain their existing validation and disabled states. */
+:is(.public-main, .auth-calm) :is(.personal-contact-panel, .destination-filters, .auth-calm-form, .application-page-calm) .field {
+  min-width: 0;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid #c8d3e3;
+  background-color: #f7f9fd;
+  font-size: 1rem;
+  color: var(--foreground);
+}
+:is(.public-main, .auth-calm) :is(.personal-contact-panel, .destination-filters, .auth-calm-form, .application-page-calm) .field[aria-invalid='true'] {
+  border-color: var(--error);
+  background-color: var(--error-bg);
+}
+:is(.public-main, .auth-calm) .field:focus-visible {
+  outline: 2px solid var(--public-navy);
+  outline-offset: 3px;
+}
+:is(.public-main, .auth-calm) :is(.field-label, .field-label > span),
+.public-site :is(.btn-primary, .placement-button, .origin-hero-action), .auth-calm .auth-calm-form .btn-primary {
+  font-weight: 560;
+}
+.public-site .refined-footer { background: white; box-shadow: none; }
+.public-site .refined-footer .learn-footer-heading {
+  max-width: calc(var(--public-max-width) - 2 * clamp(20px, 5vw, 80px));
+  width: calc(100% - 2 * clamp(20px, 5vw, 80px));
+  margin-block: var(--public-inset);
+  border-radius: var(--public-radius);
+  background: linear-gradient(110deg, #f0f5ff, #e0ebff);
+  padding: var(--public-inset);
+}
+.public-site .refined-footer .learn-footer-heading .btn { flex: none; font-weight: 560; }
+.public-site .refined-footer .learn-footer-content::before { display: none; }
+.public-site .refined-footer .learn-footer-content { padding-top: 12px; }
+.public-site .refined-footer .learn-footer-logo { width: 176px; }
+.public-site .refined-footer .text-foreground { color: var(--public-navy); font-weight: 600; }
+.public-site .refined-footer .learn-footer-link { min-height: 44px; }
+
+@media (max-width: 767px) {
+  .public-site:has(.placement-mobile-apply) .refined-footer { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .public-main .destination-results nav { flex-wrap: wrap; }
+  .public-main .destination-sort { flex-wrap: wrap; }
+  .public-main .destination-sort > .field-label { width: 100%; }
+}

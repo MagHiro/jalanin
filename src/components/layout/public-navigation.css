@@ -4,7 +4,7 @@
 }
 
 .public-site .origin-nav {
-  --nav-ink: #102568;
+  --nav-ink: var(--public-navy);
   --nav-gutter: clamp(20px, 5vw, 80px);
   --nav-ease: cubic-bezier(.2, .75, .25, 1);
   top: 0;
@@ -13,17 +13,13 @@
   margin: 0;
   border: 0;
   border-bottom: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 0 0 var(--hero-nav-radius) var(--hero-nav-radius);
   background: var(--surface);
   color: var(--nav-ink);
-  box-shadow: 0 4px 12px rgb(19 35 78 / .08);
+  box-shadow: 0 6px 24px rgb(19 35 78 / .06);
 }
 
-.public-site .origin-nav-home {
-  border-radius: 0 0 var(--hero-nav-radius) var(--hero-nav-radius);
-}
-
-.public-site .origin-nav-home:has(.public-menu-toggle[aria-expanded="true"]) {
+.public-site .origin-nav:has(.public-menu-toggle[aria-expanded="true"]) {
   border-radius: 0;
 }
 
@@ -47,7 +43,7 @@
 
 .public-site .origin-nav :is(.public-nav-link, .public-account-link, .public-header-cta, .public-menu-toggle, .public-mobile-link) {
   font-size: 15px;
-  font-weight: 400;
+  font-weight: 550;
   letter-spacing: normal;
   line-height: 1.6;
 }
@@ -64,9 +60,20 @@
   transition: text-decoration-color 160ms ease, text-underline-offset 180ms var(--nav-ease);
 }
 
-.public-site .origin-nav :is(.public-nav-link, .public-account-link, .public-mobile-link):is(:hover, :focus-visible, [aria-current]) {
+.public-site .origin-nav .public-account-link:is(:hover, :focus-visible) {
   text-decoration-color: currentColor;
   text-underline-offset: 4px;
+}
+
+.public-site .origin-nav .public-nav-link {
+  padding-inline: clamp(8px, 1vw, 16px);
+  border-radius: 999px;
+  transition: background-color 160ms ease;
+}
+
+.public-site .origin-nav .public-nav-link:is(:hover, [aria-current]),
+.public-site .origin-nav .public-mobile-link[aria-current] {
+  background: var(--public-tint);
 }
 
 .public-site .origin-nav .public-header-cta {
@@ -91,13 +98,13 @@
 
 .public-site .origin-nav .public-menu-toggle {
   display: inline-flex;
-  justify-content: flex-end;
+  justify-content: center;
   min-width: 78px;
   gap: 8px;
-  padding: 0;
+  padding: 0 12px;
   border: 0;
-  border-radius: 0;
-  background: transparent;
+  border-radius: 999px;
+  background: var(--public-tint);
   color: var(--nav-ink);
   line-height: 1.5;
 }
@@ -136,10 +143,11 @@
   inset-inline: 0;
   top: 100%;
   max-height: calc(100dvh - var(--public-nav-height));
+  overflow-y: auto;
   padding: 0 var(--nav-gutter) clamp(12px, 3vw, 20px);
   border: 0;
   border-bottom: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 0 0 var(--hero-nav-radius) var(--hero-nav-radius);
   background: var(--surface);
   box-shadow: 0 14px 28px -20px rgb(19 35 78 / .3);
   opacity: 1;
@@ -172,6 +180,8 @@
 
 .public-site .origin-nav .public-mobile-link {
   border: 0;
+  padding-inline: 12px;
+  border-radius: 12px;
   min-height: 48px;
 }
 
@@ -186,7 +196,7 @@
 
 @media (min-width: 1000px) {
   .public-site .origin-nav .public-header-inner {
-    gap: clamp(20px, 2.6vw, 44px);
+    gap: clamp(12px, 1.5vw, 24px);
   }
 
   .origin-nav .public-brand {
@@ -197,14 +207,14 @@
   .origin-nav .public-account {
     display: flex;
     align-items: center;
-    gap: clamp(18px, 2vw, 32px);
+    gap: 2px;
     white-space: nowrap;
   }
 
   .origin-nav .public-account {
     position: relative;
     gap: 18px;
-    padding-inline-start: clamp(20px, 2.6vw, 44px);
+    padding-inline-start: clamp(14px, 2vw, 32px);
   }
 
   .origin-nav .public-account::before {

@@ -5,7 +5,7 @@
 
 .landing-guide {
   display: flow-root;
-  --guide-navy: #102568;
+  --guide-navy: var(--public-navy);
   --guide-rule: var(--border-strong);
   --guide-gutter: clamp(20px, 5vw, 80px);
 }
@@ -265,7 +265,7 @@ html .landing-guide .learn-hero.origin-hero {
 
   .landing-guide .jalanin-faq .faq-heading {
     position: sticky;
-    top: 32px;
+    top: calc(var(--public-nav-height) + 24px);
   }
 
   .landing-guide .personal-contact {
