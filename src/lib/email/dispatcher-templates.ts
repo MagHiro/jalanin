@@ -1,12 +1,12 @@
 import { emailReplyTo } from "./provider";
 import {
   adminAlertEmail,
-  esc,
   passwordResetEmail,
   quotationEmail,
   statusChangeEmail,
   verifyEmail,
 } from "./templates";
+import { details, layout } from './layout';
 
 /**
  * Rebuild a sendable email from an outbox payload. Payloads stay minimal
@@ -64,22 +64,20 @@ export function buildEmail(
     case "admin-new-registration":
       return {
         subject: "New internship programme registration",
-        text: `A student registered for the Jalanin Internship Programme with ${str("studentEmail")}.`,
-        html: `<p>A student registered for the Jalanin Internship Programme with ${esc(str("studentEmail"))}.</p>`,
+        ...layout('New student registration', `<p>A student registered for the Jalanin Internship Programme.</p>${details([['Student email', str('studentEmail')]])}`,
+          `A student registered for the Jalanin Internship Programme with ${str('studentEmail')}.`, 'Admin notifications'),
       };
     case "contact-notify": {
       // Visitor-supplied content: escape for HTML, keep plain text raw.
-      const subjectField = esc(str("subject"));
-      const messageHtml = esc(str("message")).replace(/\n/g, "<br>");
-      const subject = `Contact inquiry — ${str("subject") || str("name")}`.replace(/[\r\n]+/g, " ");
-      const details = [`Name: ${str("name")}`, `Email: ${str("email")}`];
-      if (str("audience")) details.push(`Enquirer: ${str("audience")}`);
-      if (str("internship")) details.push(`Internship: ${str("internship")}`);
-      const body = `${details.join("\n")}\n\n${str("message")}`;
+      const subject = `Contact enquiry — ${str("subject") || str("name")}`.replace(/[\r\n]+/g, " ");
+      const rows: [string, string][] = [['Name', str('name')], ['Email', str('email')]];
+      if (str('audience')) rows.push(['Enquirer', str('audience')]);
+      if (str('internship')) rows.push(['Internship', str('internship')]);
+      if (str('subject')) rows.push(['Subject', str('subject')]);
+      rows.push(['Message', str('message')]);
       return {
         subject,
-        text: body,
-        html: `<p>${details.map(esc).join("<br>")}${subjectField ? `<br>Subject: ${subjectField}` : ""}</p><p>${messageHtml}</p>`,
+        ...layout('New contact enquiry', details(rows), rows.map(([key, value]) => `${key}: ${value}`).join('\n'), 'Admin notifications'),
       };
     }
     default:

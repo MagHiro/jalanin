@@ -7,6 +7,7 @@ import type {
 import { emailFrom } from "./provider";
 import { logServerError } from "@/lib/observability/logger";
 import { smtpTransport, type SmtpSettings } from "./admin-smtp";
+import { logo } from "./layout";
 
 export interface SmtpOptions {
   host: string;
@@ -44,11 +45,13 @@ export class SmtpEmailProvider implements EmailProvider {
       const settings = "mode" in this.options ? this.options : null;
       transport = settings ? await smtpTransport(settings) : this.transporter!;
       const info = await Promise.race([transport.sendMail({
-        from: settings?.from ?? emailFrom(),
+        from: settings ? { name: 'Jalanin Internship Programme', address: settings.from } : emailFrom(),
         to: input.to,
         subject: input.subject,
         text: input.text,
         html: input.html,
+        attachments: input.html.includes(`cid:${logo.cid}`) ? [logo] : [],
+        headers: { 'Auto-Submitted': 'auto-generated', 'X-Auto-Response-Suppress': 'All' },
         replyTo: input.replyTo,
       }), new Promise<never>((_, reject) => {
         timer = setTimeout(() => {
